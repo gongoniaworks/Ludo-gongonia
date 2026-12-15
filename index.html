@@ -1400,7 +1400,7 @@
    El tablero y el arte principal se muestran desde la imagen aprobada; los controles
    inferiores se recortan del mismo archivo para evitar redibujarlos o duplicarlos. */
 @media (orientation: landscape) and (min-aspect-ratio: 1.15/1) {
-  #homeScreen.home-screen{
+  #homeScreen.home-screen:not(.hidden){
     position:fixed!important;inset:0!important;z-index:100!important;
     display:block!important;width:100vw!important;height:100dvh!important;
     max-width:none!important;margin:0!important;padding:0!important;

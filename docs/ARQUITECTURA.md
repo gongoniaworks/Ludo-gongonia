@@ -20,7 +20,7 @@ El diseño prevé nueve vistas funcionales. La versión actual las distribuye en
 | Compras | Ventana superpuesta a Inicio que muestra un aviso en el diálogo informativo reutilizado. La tienda se encuentra pendiente. |
 | Ajustes y créditos | Ajustes abre un aviso en el diálogo informativo. La marca y la versión aparecen en el pie horizontal de Inicio. Los controles de música, efectos e idioma viven en las vistas existentes. Reunir Ajustes y créditos es parte del diseño objetivo. |
 
-La navegación modifica clases como `hidden` desde los manejadores de cada vista. La celebración de victoria es una capa sobre el juego. En horizontal, la cascada de CSS puede mantener Inicio por encima de otras vistas. El diagnóstico y la evidencia se detallan en [ESTADO.md](ESTADO.md).
+La navegación modifica clases como `hidden` desde los manejadores de cada vista. La celebración de victoria es una capa sobre el juego. En la base v0.12.0, la regla horizontal de Inicio puede mantenerlo por encima de la partida. En v0.12.1 experimental, `#homeScreen.home-screen:not(.hidden)` limita esa presentación a Inicio visible. La navegación sigue decidiendo la vista activa. El diagnóstico y la evidencia se detallan en [ESTADO.md](ESTADO.md).
 
 ### Motor, dados y bots
 

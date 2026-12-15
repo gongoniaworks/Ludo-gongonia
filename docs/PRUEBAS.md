@@ -4,7 +4,24 @@
 
 Identificar commit y URL, navegador o versión de WebView, equipo físico o emulado, tamaño de ventana, orientación, participantes y modos. Por cada caso registrar la cobertura (`realizada`, `parcialmente realizada` o `pendiente`) y el resultado de los pasos ejecutados (`aprobado`, `fallido` o `no aplica`). Si hay un fallo, anotar los pasos para reproducirlo. Usar una sesión de prueba separada para las comprobaciones de persistencia.
 
-### Cobertura registrada en la auditoría inicial
+## v0.12.1 experimental
+
+Ejecución del 14 de diciembre de 2026 en el navegador integrado, con ventanas redimensionadas en píxeles CSS y clics de puntero. Se usaron Gongonia y Brunia en modo Persona. Se comparó [producción](https://ludo-gongonia.pages.dev/) en `f47fe4e` con la copia local de `fix/v0.12.1-orientacion-horizontal` servida en `http://127.0.0.1:8121/`. Las tiradas indicadas son las observadas durante la prueba.
+
+| Caso | Resultado observado |
+|---|---|
+| Reproducción en la base | Fallo confirmado a 844 × 390. Tras el sorteo, Inicio tenía `hidden` y `display: block`. Interceptaba las pulsaciones sobre el tablero, las ocho fichas y el dado. A 390 × 844 apareció la partida con el turno verde. |
+| Inicio y navegación | Aprobado a 390 × 844 y 844 × 390. Se abrió Historia, se volvió a Inicio, se abrió y cerró Compras y se accedió al Consejo. |
+| Comenzar tras el sorteo | Aprobado en recorridos sin giro desde cada orientación. El ganador obtuvo el primer turno y el tablero quedó accesible con Inicio en `display: none`. |
+| Giros durante el sorteo | Aprobado en ambos sentidos. Tras el 4 de Rojo se conservaron la ronda, el resultado, el historial y el turno de Verde. Se repitió de horizontal a vertical tras un 3 y se regresó al Consejo. |
+| Giros durante la partida | Aprobado en ambos sentidos. Al girar con un 6 pendiente se conservaron las cuatro opciones de salida. Tras sacar una ficha, el 2 pendiente mantuvo una sola opción legal. Se compararon el turno, el valor indicado, las coordenadas porcentuales y la disponibilidad de las ocho fichas antes y después de girar. El movimiento pasó el turno a Verde. |
+| Botones, zonas de pulsación y regreso | Aprobado con puntero en ambos tamaños. Se comprobaron tres puntos de cada uno de los ocho controles de Inicio, se pulsaron el dado y la ficha legal y se volvió por Menú → Consejo → Inicio. A 844 × 390 hay que desplazar el panel para llegar a Menú, como en la base. |
+| Umbral horizontal 1,15 | Aprobado. Se completó Sorteo → Partida y el regreso a Inicio a 919 × 800, 920 × 800, 921 × 800 y 800 × 920. En el centro del tablero y del dado, `elementFromPoint` identificó elementos de la partida. |
+| Comparación visual | Se revisaron Inicio, Consejo, Sorteo y tablero. Las dimensiones del tablero y del dado y la colocación inicial de las fichas coincidieron con la base en ambos tamaños. En horizontal la referencia del tablero se midió debajo de Inicio. |
+
+La cobertura de WEB-01, WEB-10, WEB-11 y WEB-14 es parcial. Quedan pendientes los gestos y giros reales en Android e iPad, la comparación entre navegadores y un recorrido completo hasta Resultados. Los casos siguientes conservan el alcance de la auditoría inicial y el plan general de regresión.
+
+## Cobertura registrada en la auditoría inicial
 
 | Cobertura | Caso | Resultado observado |
 |---|---|---|
