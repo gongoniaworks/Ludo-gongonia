@@ -1564,6 +1564,21 @@
   }
 }
 
+@media (orientation: portrait) {
+ #homeScreen.home-screen:not(.hidden){
+   position:fixed;inset:0;margin:0;max-width:none;display:grid;place-items:center;
+   overflow:hidden;isolation:isolate;background:#071a33;
+ }
+ #homeScreen.home-screen:not(.hidden)::before{
+   content:"";display:block;position:absolute;inset:-8%;pointer-events:none;z-index:-1;
+   background:center / cover url("254B8872-2807-4A38-8683-F09BDD31B2BA.png");
+   filter:blur(18px) brightness(.44);
+ }
+ #homeScreen .home-image-shell{
+   width:min(100vw,66.66666vh);width:min(100vw,66.66666dvh);max-width:none;
+   box-shadow:0 0 28px #020718;
+ }
+}
 </style></head><body><main class="app">
 
 <section id="homeScreen" class="home-screen" aria-label="Pantalla de inicio de LUDO">
@@ -2696,9 +2711,14 @@ function chooseStrategicBotMove(pl,options){
  const best=ranked.filter(item=>bestScore-item.score<0.75);
  return best[Math.floor(Math.random()*best.length)].piece;
 }
+let matchId=0;
+function stopTurns(){
+ matchId++;
+ clearTimeout(botTimer);botTimer=null;
+}
 function scheduleBotTurn(delay=650){
  if(botTimer!==null){clearTimeout(botTimer);botTimer=null;}
- if(over||!players[current]||!players[current].isBot)return;
+ if(over||$('game').classList.contains('hidden')||!players[current]||!players[current].isBot)return;
  botTimer=setTimeout(()=>{
   botTimer=null;
   if(over||!players[current]||!players[current].isBot||animating)return;
@@ -2709,7 +2729,7 @@ function scheduleBotTurn(delay=650){
     const pick=pl.botMode==='strategic'?chooseStrategicBotMove(pl,options):options[Math.floor(Math.random()*options.length)];
     move(pl,pick);
    }
-  }else if(!waiting){$('roll').click();}
+  }else if(!waiting){rollTurn(true);}
  },delay);
 }
 document.querySelectorAll('.realm-check').forEach(input=>input.addEventListener('change',()=>{
@@ -2782,7 +2802,10 @@ function updateDrawDieFace(value){
  renderProjectedDie(value,'draw-die-pip-group','draw-die-ruby');
  $('drawDie').setAttribute('aria-label','Dado: '+value);
 }
+let drawBotTimer=null;
+function cancelDrawBot(){clearTimeout(drawBotTimer);drawBotTimer=null;}
 function beginDraw(){
+ cancelDrawBot();
  const teams=ORDER.filter(team=>chosen().includes(team));
  if(teams.length<2){count();return;}
  drawState={
@@ -2797,6 +2820,7 @@ function beginDraw(){
  window.scrollTo(0,0);
 }
 function renderDraw(){
+ cancelDrawBot();
  if(!drawState)return;
  const state=drawState;
  const tiedNames=state.roundTeams.map(team=>REALM_NAMES[team]).join(', ');
@@ -2826,8 +2850,15 @@ function renderDraw(){
  $('drawCurrent').innerHTML='<strong>'+T[team].icon+' '+REALM_NAMES[team]+'</strong><span>Turno de lanzamiento: '+escapeHTML(player.name)+' · '+(player.mode==='human'?'Persona':player.mode==='bot'?'Bot básico':'Bot avanzado')+'</span>';
  $('drawInstruction').textContent=state.notice||'Pulsa «Lanzar dado» para obtener el resultado de este reino.';
  $('drawRoll').classList.remove('hidden');
- $('drawRoll').disabled=state.busy;
- $('drawRoll').textContent='LANZAR DADO';
+ const automatic=player.mode!=='human';
+ $('drawRoll').disabled=state.busy||automatic;
+ $('drawRoll').textContent=automatic?'TURNO DEL BOT':'LANZAR DADO';
+ if(automatic&&!state.busy){
+  $('drawInstruction').textContent=(state.notice?state.notice+' ':'')+player.name+' lanzará automáticamente.';
+  drawBotTimer=setTimeout(()=>{
+   if(drawState===state&&state.roundTeams[state.index]===team&&!$('drawScreen').classList.contains('hidden'))rollDrawDie();
+  },650);
+ }
  $('drawContinue').classList.add('hidden');
 }
 async function rollDrawDie(){
@@ -2840,11 +2871,13 @@ async function rollDrawDie(){
  $('drawDie').classList.add('rolling');
  playDiceSound();
  const timer=setInterval(()=>{
+  if(state!==drawState)return;
   const face=1+Math.floor(Math.random()*6);
   updateDrawDieFace(face);
  },65);
  await pause(760);
  clearInterval(timer);
+ if(state!==drawState)return;
  const value=1+Math.floor(Math.random()*6);
  $('drawDie').classList.remove('rolling');
  updateDrawDieFace(value);
@@ -2853,6 +2886,7 @@ async function rollDrawDie(){
  state.results[team]=value;
  state.index++;
  await pause(420);
+ if(state!==drawState)return;
  if(state.index>=state.roundTeams.length){
   const highest=Math.max(...Object.values(state.results));
   const leaders=state.roundTeams.filter(candidate=>state.results[candidate]===highest);
@@ -2875,14 +2909,15 @@ $('drawContinue').addEventListener('click',()=>{
  if(drawState&&drawState.winner)start(drawState.winner);
 });
 $('drawBack').addEventListener('click',()=>{
+ cancelDrawBot();
  drawState=null;
  $('drawScreen').classList.add('hidden');
  $('setup').classList.remove('hidden');
  window.scrollTo(0,0);
 });
 
-function start(firstTeam=null){resetVictoryCelebration();let teams=ORDER.filter(x=>chosen().includes(x));if(teams.length<2)return;players=teams.map(team=>({team,playerName:getPlayerName(team),botMode:getPlayerMode(team),isBot:getPlayerMode(team)!=='human',finished:false,pieces:[0,1,2,3].map(slot=>({id:++idseq,slot,progress:-1}))}));current=firstTeam?players.findIndex(p=>p.team===firstTeam):0;if(current<0)current=0;lastStartingTeam=players[current]?players[current].team:null;drawState=null;$('drawScreen').classList.add('hidden');roll=null;waiting=false;over=false;animating=false;animatingPieceId=null;gameStartedAt=Date.now();matchStatsRecorded=false;gameStats={};finishOrder=[];teams.forEach(team=>gameStats[team]={rolls:0,moves:0,captures:{red:0,green:0,yellow:0,blue:0}});$('results').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.remove('hidden');playMusicFor('game');msg('Turno de '+players[current].playerName+' — Reino '+T[players[current].team].name+'. Lanza el dado; necesitas un 6 para sacar una ficha.');render();playTurnSound();scheduleBotTurn()}
-$('start').addEventListener('click',beginDraw);$('back').addEventListener('click',()=>{$('game').classList.add('hidden');$('setup').classList.remove('hidden');playMusicFor('setup')});$('restart').addEventListener('click',()=>{if(confirm('¿Reiniciar partida?'))start(lastStartingTeam)});$('newGame').addEventListener('click',()=>{$('results').classList.add('hidden');$('setup').classList.remove('hidden');beginDraw()});$('resultMenu').addEventListener('click',()=>{$('results').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.add('hidden');$('homeScreen').classList.remove('hidden');playMusicFor('setup')});
+function start(firstTeam=null){stopTurns();cancelDrawBot();resetVictoryCelebration();let teams=ORDER.filter(x=>chosen().includes(x));if(teams.length<2)return;players=teams.map(team=>({team,playerName:getPlayerName(team),botMode:getPlayerMode(team),isBot:getPlayerMode(team)!=='human',finished:false,pieces:[0,1,2,3].map(slot=>({id:++idseq,slot,progress:-1}))}));current=firstTeam?players.findIndex(p=>p.team===firstTeam):0;if(current<0)current=0;lastStartingTeam=players[current]?players[current].team:null;drawState=null;$('drawScreen').classList.add('hidden');roll=null;waiting=false;over=false;animating=false;animatingPieceId=null;gameStartedAt=Date.now();matchStatsRecorded=false;gameStats={};finishOrder=[];teams.forEach(team=>gameStats[team]={rolls:0,moves:0,captures:{red:0,green:0,yellow:0,blue:0}});$('results').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.remove('hidden');playMusicFor('game');msg('Turno de '+players[current].playerName+' — Reino '+T[players[current].team].name+'. Lanza el dado; necesitas un 1 o un 6 para sacar una ficha.');render();playTurnSound();scheduleBotTurn()}
+$('start').addEventListener('click',beginDraw);$('back').addEventListener('click',()=>{stopTurns();$('game').classList.add('hidden');$('setup').classList.remove('hidden');playMusicFor('setup')});$('restart').addEventListener('click',()=>{if(confirm('¿Reiniciar partida?'))start(lastStartingTeam)});$('newGame').addEventListener('click',()=>{$('results').classList.add('hidden');$('setup').classList.remove('hidden');beginDraw()});$('resultMenu').addEventListener('click',()=>{$('results').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.add('hidden');$('homeScreen').classList.remove('hidden');playMusicFor('setup')});
 function position(team,p){
  if(p.progress<0)return HOME_POINTS[team][p.slot];
  /* Las 52 casillas comunes terminan justo antes del pasillo final propio. */
@@ -2939,14 +2974,14 @@ function render(){
      badge.textContent=p.slot+1;
      b.append(badge);
      b.setAttribute('aria-label','Reino '+T[pl.team].name+', ficha '+(p.slot+1));
-     b.disabled=pl!==players[current]||!waiting||!legal(p);
+     b.disabled=pl.isBot||pl!==players[current]||!waiting||!legal(p);
      b.onclick=()=>move(pl,p);
      stack.append(b);
    });
    board.append(stack);
  });
  $('turn').textContent=T[players[current].team].icon+' Reino '+T[players[current].team].name+' de '+players[current].playerName+(players[current].isBot?' · '+botModeLabel(players[current]):'');
- const rollDisabled=waiting||over||animating;
+ const rollDisabled=waiting||over||animating||players[current].isBot;
  $('roll').disabled=rollDisabled;
  $('roll').textContent=waiting?'Elige ficha':'🎲 Lanzar dado';
  $('die').setAttribute('aria-disabled',String(rollDisabled));
@@ -2978,8 +3013,10 @@ function showFinalStats(winnerTeam){
  $('game').classList.add('hidden');$('results').classList.remove('hidden');
 }
 function next(){let old=current;do{current=(current+1)%players.length}while(players[current].finished&&current!==old);roll=null;waiting=false;render();msg('Turno de '+players[current].playerName+(players[current].isBot?' · '+botModeLabel(players[current]):'')+' — Reino '+T[players[current].team].name+'. Lanza el dado.');if(current!==old)playTurnSound();scheduleBotTurn()}
-$('roll').onclick=async()=>{
- if(waiting||over||animating)return;
+$('roll').onclick=()=>rollTurn(false);
+async function rollTurn(automatic){
+ if(waiting||over||animating||$('game').classList.contains('hidden')||players[current].isBot!==automatic)return;
+ const session=matchId;
  animating=true;
  $('roll').disabled=true;
  const faces=[1,2,3,4,5,6];
@@ -2989,9 +3026,10 @@ $('roll').onclick=async()=>{
  let faceIndex=0;
  $('die').classList.add('rolling');
  $('die-result').textContent='1';updateDieFace(1);
- const faceTimer=setInterval(()=>{const face=faces[faceIndex++%faces.length];$('die-result').textContent=face;updateDieFace(face)},75);
+ const faceTimer=setInterval(()=>{if(session!==matchId)return;const face=faces[faceIndex++%faces.length];$('die-result').textContent=face;updateDieFace(face)},75);
  await pause(650);
  clearInterval(faceTimer);
+ if(session!==matchId)return;
  roll=finalRoll;
  $('die').classList.remove('rolling');
  $('die-result').textContent=roll;updateDieFace(roll); $('die').setAttribute('aria-label','Resultado del dado: '+roll);
@@ -3000,7 +3038,7 @@ $('roll').onclick=async()=>{
   let extra=roll===1||roll===6;
   waiting=false;render();
   if(extra){msg('Salió '+roll+'. No puedes mover; tienes otra tirada.');scheduleBotTurn(650);}
-  else{msg(players[current].playerName+' no tiene movimiento posible. Termina su turno.');setTimeout(next,600)}
+  else{msg(players[current].playerName+' no tiene movimiento posible. Termina su turno.');animating=true;botTimer=setTimeout(()=>{if(session===matchId){animating=false;next();}},600)}
   return;
  }
  waiting=true;render();msg('Salió '+roll+'. Toca una ficha resaltada para moverla.');scheduleBotTurn(750);
@@ -3015,6 +3053,7 @@ $('die').addEventListener('keydown',event=>{
  }
 });
 async function move(pl,p){
+ const session=matchId;
  if(!waiting||pl!==players[current]||!legal(p))return;
  const n=roll;
  const oldProgress=p.progress;
@@ -3030,7 +3069,7 @@ async function move(pl,p){
   p.progress=step;
   playFootstep();
   render();
-  await pause(165);
+  await pause(165);if(session!==matchId)return;
  }
  animatingPieceId=null;animating=false;
  let capturedCount=0;
@@ -3052,12 +3091,12 @@ async function move(pl,p){
    capturedPieces.forEach(e=>stompedPieceIds.add(e.id));
    playCaptureSound();
    render();
-   await pause(760);
+   await pause(760);if(session!==matchId)return;
    capturedPieces.forEach(e=>{e.progress=-1;capturedPieceIds.add(e.id);});
    stompingPieceId=null;
    stompedPieceIds.clear();
    render();
-   await pause(520);
+   await pause(520);if(session!==matchId)return;
    capturedPieceIds.clear();
    render();
  }else{
