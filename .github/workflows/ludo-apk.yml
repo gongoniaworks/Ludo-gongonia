@@ -22,6 +22,9 @@ jobs:
           find . -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.webp' -o -iname '*.mp3' -o -name index.html \) -exec cp {} out/assets/ \;
           cp -r assets out/assets/
           cd out
+          for file in index.html tablero-gongonia.PNG IMG_0912.JPG assets/consejo-cuatro-reinos.JPG 'The Kelta Mountains.mp3' 254B8872-2807-4A38-8683-F09BDD31B2BA.png ficha-reino-{rojo,amarillo,azul,verde}.webp; do
+            test -s "assets/$file" || { echo "Falta $file"; exit 1; }
+          done
           cat > AndroidManifest.xml <<'XML'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
               package="com.gongoniaworks.ludo.prueba" android:versionCode="1" android:versionName="0.12.1-test1">
@@ -77,6 +80,7 @@ jobs:
           apk=Ludo-Gongonia-0.12.1-test1.apk
           apksigner sign --ks test.jks --ks-pass pass:android --out "$apk" aligned.apk
           apksigner verify --verbose --print-certs "$apk"
+          aapt dump badging "$apk"
           unzip -t "$apk"
           sha256sum "$apk"
       - uses: actions/upload-artifact@v4
