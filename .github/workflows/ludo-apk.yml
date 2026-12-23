@@ -1,7 +1,7 @@
-name: Ludo Android APK 2
+name: Ludo Android APK 3
 on:
   push:
-    branches: [test/android-0.12.1-apk2]
+    branches: [test/android-0.12.1-apk3]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Compilar y verificar el APK de prueba2
+      - name: Compilar y verificar el APK de prueba 3
         run: |
           set -eu
           export JAVA_HOME="$JAVA_HOME_17_X64"
@@ -31,9 +31,9 @@ jobs:
           done
           cat > AndroidManifest.xml <<'XML'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="com.gongoniaworks.ludo.prueba2" android:versionCode="2" android:versionName="0.12.1-test2">
+              package="com.gongoniaworks.ludo.prueba3" android:versionCode="3" android:versionName="0.12.1-test3">
             <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
-            <application android:label="Ludo Gongonia Prueba 2" android:allowBackup="false"
+            <application android:label="Ludo Gongonia Prueba 3" android:allowBackup="false"
                 android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
               <activity android:name=".Ludo" android:exported="true"
                   android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout">
@@ -46,7 +46,7 @@ jobs:
           </manifest>
           XML
           cat > Ludo.java <<'JAVA'
-          package com.gongoniaworks.ludo.prueba2;
+          package com.gongoniaworks.ludo.prueba3;
           import android.webkit.*;
           public class Ludo extends android.app.Activity {
             private WebView game;
@@ -56,6 +56,7 @@ jobs:
               WebSettings s = game.getSettings();
               s.setJavaScriptEnabled(true);
               s.setDomStorageEnabled(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
               s.setAllowContentAccess(false);
               s.setAllowFileAccess(false);
               s.setBlockNetworkLoads(true);
@@ -76,12 +77,12 @@ jobs:
           }
           JAVA
           javac --release 8 -classpath "$android" -d classes Ludo.java
-          d8 --min-api 24 --lib "$android" --output dex classes/com/gongoniaworks/ludo/prueba2/*.class
+          d8 --min-api 24 --lib "$android" --output dex classes/com/gongoniaworks/ludo/prueba3/*.class
           aapt2 link -I "$android" --manifest AndroidManifest.xml -A assets -o raw.apk
           zip -j raw.apk dex/classes.dex
           zipalign -f 4 raw.apk aligned.apk
           keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname CN=GongoniaTest
-          apk=Ludo-Gongonia-0.12.1-test2.apk
+          apk=Ludo-Gongonia-0.12.1-test3.apk
           apksigner sign --ks test.jks --ks-pass pass:android --out "$apk" aligned.apk
           apksigner verify --verbose --print-certs "$apk"
           aapt dump badging "$apk"
@@ -89,6 +90,6 @@ jobs:
           sha256sum "$apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Ludo-Gongonia-APK2
-          path: out/Ludo-Gongonia-0.12.1-test2.apk
+          name: Ludo-Gongonia-APK3
+          path: out/Ludo-Gongonia-0.12.1-test3.apk
           if-no-files-found: error
