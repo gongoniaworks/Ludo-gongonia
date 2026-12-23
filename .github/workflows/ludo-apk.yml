@@ -1,7 +1,7 @@
-name: Ludo Android APK 1
+name: Ludo Android APK 2
 on:
   push:
-    branches: [test/android-0.12.1-apk1]
+    branches: [test/android-0.12.1-apk2]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Compilar y verificar el APK de prueba
+      - name: Compilar y verificar el APK de prueba2
         run: |
           set -eu
           export JAVA_HOME="$JAVA_HOME_17_X64"
@@ -22,14 +22,18 @@ jobs:
           find . -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.webp' -o -iname '*.mp3' -o -name index.html \) -exec cp {} out/assets/ \;
           cp -r assets out/assets/
           cd out
+          mv "assets/The Routa Plains of Ánganor (Take 2).mp3" assets/routa.mp3
+          sed -i 's|The%20Routa%20Plains%20of%20A%CC%81nganor%20(Take%202).mp3|routa.mp3|g' assets/index.html
+          grep -q 'src="routa.mp3"' assets/index.html
+          test -s assets/routa.mp3
           for file in index.html tablero-gongonia.PNG IMG_0912.JPG assets/consejo-cuatro-reinos.JPG 'The Kelta Mountains.mp3' 254B8872-2807-4A38-8683-F09BDD31B2BA.png ficha-reino-{rojo,amarillo,azul,verde}.webp; do
             test -s "assets/$file" || { echo "Falta $file"; exit 1; }
           done
           cat > AndroidManifest.xml <<'XML'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="com.gongoniaworks.ludo.prueba" android:versionCode="1" android:versionName="0.12.1-test1">
+              package="com.gongoniaworks.ludo.prueba2" android:versionCode="2" android:versionName="0.12.1-test2">
             <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
-            <application android:label="Ludo Gongonia Prueba" android:allowBackup="false"
+            <application android:label="Ludo Gongonia Prueba 2" android:allowBackup="false"
                 android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
               <activity android:name=".Ludo" android:exported="true"
                   android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout">
@@ -42,7 +46,7 @@ jobs:
           </manifest>
           XML
           cat > Ludo.java <<'JAVA'
-          package com.gongoniaworks.ludo.prueba;
+          package com.gongoniaworks.ludo.prueba2;
           import android.webkit.*;
           public class Ludo extends android.app.Activity {
             private WebView game;
@@ -72,12 +76,12 @@ jobs:
           }
           JAVA
           javac --release 8 -classpath "$android" -d classes Ludo.java
-          d8 --min-api 24 --lib "$android" --output dex classes/com/gongoniaworks/ludo/prueba/*.class
+          d8 --min-api 24 --lib "$android" --output dex classes/com/gongoniaworks/ludo/prueba2/*.class
           aapt2 link -I "$android" --manifest AndroidManifest.xml -A assets -o raw.apk
           zip -j raw.apk dex/classes.dex
           zipalign -f 4 raw.apk aligned.apk
           keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname CN=GongoniaTest
-          apk=Ludo-Gongonia-0.12.1-test1.apk
+          apk=Ludo-Gongonia-0.12.1-test2.apk
           apksigner sign --ks test.jks --ks-pass pass:android --out "$apk" aligned.apk
           apksigner verify --verbose --print-certs "$apk"
           aapt dump badging "$apk"
@@ -85,6 +89,6 @@ jobs:
           sha256sum "$apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Ludo-Gongonia-APK1
-          path: out/Ludo-Gongonia-0.12.1-test1.apk
+          name: Ludo-Gongonia-APK2
+          path: out/Ludo-Gongonia-0.12.1-test2.apk
           if-no-files-found: error
