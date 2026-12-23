@@ -1,0 +1,86 @@
+name: Ludo Android APK 1
+on:
+  push:
+    branches: [test/android-0.12.1-apk1]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compilar y verificar el APK de prueba
+        run: |
+          set -eu
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          android="$ANDROID_HOME/platforms/android-35/android.jar"
+          mkdir -p out/{assets,classes,dex}
+          find . -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.webp' -o -iname '*.mp3' -o -name index.html \) -exec cp {} out/assets/ \;
+          cp -r assets out/assets/
+          cd out
+          cat > AndroidManifest.xml <<'XML'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="com.gongoniaworks.ludo.prueba" android:versionCode="1" android:versionName="0.12.1-test1">
+            <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+            <application android:label="Ludo Gongonia Prueba" android:allowBackup="false"
+                android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+              <activity android:name=".Ludo" android:exported="true"
+                  android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          XML
+          cat > Ludo.java <<'JAVA'
+          package com.gongoniaworks.ludo.prueba;
+          import android.webkit.*;
+          public class Ludo extends android.app.Activity {
+            private WebView game;
+            public void onCreate(android.os.Bundle state) {
+              super.onCreate(state);
+              game = new WebView(this);
+              WebSettings s = game.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setAllowContentAccess(false);
+              s.setAllowFileAccess(false);
+              s.setBlockNetworkLoads(true);
+              game.setWebChromeClient(new WebChromeClient());
+              game.setWebViewClient(new WebViewClient() {
+                public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r) { return true; }
+              });
+              setContentView(game);
+              game.loadUrl("file:///android_asset/index.html");
+            }
+            public void onWindowFocusChanged(boolean focus) {
+              super.onWindowFocusChanged(focus);
+              if (focus) getWindow().getDecorView().setSystemUiVisibility(5894);
+            }
+            protected void onPause(){game.onPause();super.onPause();}
+            protected void onResume(){super.onResume();game.onResume();}
+            protected void onDestroy(){game.destroy();super.onDestroy();}
+          }
+          JAVA
+          javac --release 8 -classpath "$android" -d classes Ludo.java
+          d8 --min-api 24 --lib "$android" --output dex classes/com/gongoniaworks/ludo/prueba/*.class
+          aapt2 link -I "$android" --manifest AndroidManifest.xml -A assets -o raw.apk
+          zip -j raw.apk dex/classes.dex
+          zipalign -f 4 raw.apk aligned.apk
+          keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname CN=GongoniaTest
+          apk=Ludo-Gongonia-0.12.1-test1.apk
+          apksigner sign --ks test.jks --ks-pass pass:android --out "$apk" aligned.apk
+          apksigner verify --verbose --print-certs "$apk"
+          unzip -t "$apk"
+          sha256sum "$apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ludo-Gongonia-APK1
+          path: out/Ludo-Gongonia-0.12.1-test1.apk
+          if-no-files-found: error
