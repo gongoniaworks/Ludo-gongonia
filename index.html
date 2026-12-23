@@ -1533,8 +1533,9 @@
   #homeLandscapeControls .home-landscape-version span{padding:0 .45em!important;color:#d2ad6c!important}
 }
 
-/* En vertical se conserva el menú original, con la misma imagen y las mismas zonas táctiles. */
-@media (orientation: portrait), (max-aspect-ratio: 1.149/1) {
+/* Tabletas y pantallas intermedias. No superponer la imagen completa a los recortes. */
+@media not all and (max-aspect-ratio:3/5){
+@media not all and (orientation:landscape) and (min-aspect-ratio:1.15/1){
   #homeLandscapeArt.home-landscape-art,
   #homeLandscapeControls.home-landscape-controls,
   #homeLandscapeControls .home-landscape-actions,
@@ -1564,20 +1565,198 @@
   }
 }
 
+}
+/* En vertical se conserva el azul de la portada. Las zonas de interacción
+   y su imagen se escalan juntas, sin estirar el tablero. */
 @media (orientation: portrait) {
  #homeScreen.home-screen:not(.hidden){
-   position:fixed;inset:0;margin:0;max-width:none;display:grid;place-items:center;
-   overflow:hidden;isolation:isolate;background:#071a33;
- }
- #homeScreen.home-screen:not(.hidden)::before{
-   content:"";display:block;position:absolute;inset:-8%;pointer-events:none;z-index:-1;
-   background:center / cover url("254B8872-2807-4A38-8683-F09BDD31B2BA.png");
-   filter:blur(18px) brightness(.44);
+   position:fixed;inset:0;margin:0;max-width:none;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;
+   overflow:hidden;background:#071a33;
  }
  #homeScreen .home-image-shell{
    width:min(100vw,66.66666vh);width:min(100vw,66.66666dvh);max-width:none;
-   box-shadow:0 0 28px #020718;
  }
+}
+/* Teléfonos altos. Medidas de los recortes en el lienzo fuente de 1024 × 1536.
+   Los mismos botones de inicio conservan sus acciones y etiquetas. */
+@media (max-aspect-ratio: 3/5){
+ #homeScreen .home-image-shell{
+   --cover:url("254B8872-2807-4A38-8683-F09BDD31B2BA.png");
+   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+   width:100%;height:100%;aspect-ratio:auto;overflow-y:auto;overflow-x:hidden;
+   padding-bottom:max(5px,env(safe-area-inset-bottom));
+ }
+ #homeLandscapeArt{
+   position:relative;width:100%;aspect-ratio:1024/977;flex:none;overflow:hidden;
+ }
+ #homeLandscapeArt #homeExactArt{
+   width:100%;height:auto;display:block;position:absolute;top:0;left:0;
+   user-select:none;-webkit-user-drag:none;
+ }
+ #homeLandscapeArt #homeExactGngPlus{top:2.36%!important;height:8.65%!important}
+ #homeLandscapeArt #homeExactLanguageHeader{top:1.73%!important;height:8.18%!important}
+ #homeLandscapeArt .home-image-language-label{top:3.14%;height:5.35%}
+ #homeLandscapeArt .home-language-menu{top:9.75%;max-height:85%;overflow:auto}
+ #homeLandscapeControls{
+   width:94%;flex:1 0 auto;display:flex;flex-direction:column;
+   align-items:center;justify-content:space-evenly;gap:clamp(3px,1vw,9px);
+   padding-top:1vw;
+ }
+ #homeLandscapeControls>*{flex:none}
+ #homeLandscapeControls .home-hotspot:not(.home-volume-hit),
+ #homeLandscapeControls .home-landscape-ad,
+ #homeLandscapeControls .home-landscape-music{
+   display:block;position:relative;inset:auto!important;width:100%!important;height:auto!important;
+   margin:0;opacity:1;overflow:hidden;border-radius:0;background:transparent var(--cover) no-repeat!important;
+   background-size:var(--scale) auto!important;background-position:var(--pos)!important;
+   aspect-ratio:var(--shape);
+ }
+ #homeLandscapeControls #homeExactPlay.home-hotspot{
+   --shape:566/106;--scale:180.91873%;--pos:50% 68.32168%;
+   width:78%!important;clip-path:polygon(0 50%,8% 0,92% 0,100% 50%,92% 100%,8% 100%);
+ }
+ #homeLandscapeControls .home-landscape-actions{
+   width:100%;display:grid;grid-template-columns:284fr 286fr 284fr;gap:2%;
+ }
+ #homeLandscapeControls .home-landscape-actions .home-hotspot{
+   clip-path:polygon(0 17%,7% 0,93% 0,100% 17%,100% 83%,93% 100%,7% 100%,0 83%);
+ }
+ #homeExactPurchases{--shape:284/116;--scale:360.56338%;--pos:8.91892% 76.83099%}
+ #homeExactStats{--shape:286/116;--scale:358.04196%;--pos:50% 76.83099%}
+ #homeExactSettings{--shape:284/116;--scale:360.56338%;--pos:91.08108% 76.83099%}
+ #homeLandscapeControls .home-landscape-music{
+   --shape:888/82;--scale:115.31532%;--pos:50% 83.49381%;
+   clip-path:polygon(0 20%,2% 0,98% 0,100% 20%,100% 80%,98% 100%,2% 100%,0 80%);
+ }
+ #homeLandscapeControls .home-volume-fill[data-step="1"]{left:90.85%!important;top:59.75%!important;width:1.25%!important;height:17%!important}
+ #homeLandscapeControls .home-volume-fill[data-step="2"]{left:92.8%!important;top:46.3%!important;width:1.25%!important;height:30.5%!important}
+ #homeLandscapeControls .home-volume-fill[data-step="3"]{left:94.82%!important;top:26.83%!important;width:1.25%!important;height:50%!important}
+ #homeLandscapeControls #homeVolumeHitArea{inset:0!important;width:100%!important;height:100%!important}
+ #homeLandscapeControls .home-landscape-ad{
+   --shape:886/110;--scale:115.57562%;--pos:50% 91.37447%;
+   clip-path:polygon(0 15%,2% 0,98% 0,100% 15%,100% 85%,98% 100%,2% 100%,0 85%);
+ }
+ #homeLandscapeControls #homeExactStory.home-hotspot{
+   --shape:764/45;width:92%!important;min-height:32px!important;
+   background:none!important;
+ }
+ #homeLandscapeControls #homeExactStory::before{
+   content:"";display:block;position:absolute;inset:0;margin:auto;
+   width:100%;height:auto;aspect-ratio:764/45;
+   background:var(--cover) 50% 95.43930% / 134.03141% auto no-repeat;
+   -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+   mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+ }
+ #homeLandscapeControls .home-landscape-version{
+   font:clamp(11px,3vw,16px)/1.2 Georgia,serif;letter-spacing:.05em;color:#e7d3a7;
+ }
+ #homeLandscapeControls .home-landscape-version span{color:#d2ad6c;padding:0 .45em}
+}
+.player .bot-detail::before{content:" · "}
+/* Partida horizontal. El tablero se escala como una unidad cuadrada.
+   Solo el lateral admite desplazamiento en caso de textos largos. */
+@media screen and (orientation:landscape) and (min-aspect-ratio: 1.15/1){
+ .app:has(#game:not(.hidden)){padding:0;max-width:none}
+ #game:not(.hidden){
+   --edge:4px;
+   --gap:clamp(6px,1.2vw,16px);
+   --controls:clamp(248px,26.8vw,332px);
+   --die:clamp(70px,26vh,136px);
+   position:fixed;inset:0;width:100%;height:100%;margin:0;
+   padding:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+           max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+   overflow:hidden;border-radius:0;background-color:#0c2034;
+ }
+ #game::before,#game .note,#game .side::after,#game .layout>.panel:first-child::before{display:none}
+ #game .layout{
+   height:100%;width:100%;display:grid;grid-template-rows:minmax(0,1fr);
+   grid-template-columns:minmax(0,min(calc(100vh - 8px),100% - var(--controls) - var(--gap))) minmax(0,1fr);
+   grid-template-columns:minmax(0,min(calc(100dvh - 8px),100% - var(--controls) - var(--gap))) minmax(0,1fr);
+   gap:var(--gap);align-items:center!important;
+ }
+ #game .layout>.panel:first-child{
+   align-self:center!important;min-width:0;min-height:0;display:flex;
+   width:100%;height:100%;margin:0;padding:2px;container-type:size;border-radius:5px;
+   align-items:center;justify-content:center;overflow:hidden;
+ }
+ #game .layout>.panel:first-child .board{
+   width:auto;height:auto;aspect-ratio:1/1;max-width:100%;max-height:100%;
+   width:min(100%,calc(100vh - 14px));width:min(100%,calc(100dvh - 14px));
+   width:min(100cqw,100cqh);flex:none;filter:none;margin:auto;
+ }
+ #game .layout>.panel.side{
+   align-self:stretch!important;display:flex;flex-direction:column;
+   width:100%;height:100%;min-height:0;max-height:100%;min-width:0;
+   overflow-x:hidden;overflow-y:auto!important;overscroll-behavior:contain;
+   scrollbar-gutter:auto;margin:0;padding:clamp(6px,1.5vh,15px);
+   gap:clamp(5px,1.7vh,16px);border-radius:12px;
+ }
+ #game .side>.dice.dice-interaction{
+   display:grid!important;grid-template-columns:var(--die) minmax(0,1fr)!important;
+   flex:none;gap:clamp(5px,1.2vw,16px)!important;align-items:center!important;
+   padding:0!important;border:0;
+ }
+ #game .side>.dice.dice-interaction .die{
+   width:var(--die)!important;height:var(--die)!important;
+   min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ }
+ #game .side>.dice.dice-interaction .dice-turn-wrap{min-width:0;padding:0}
+ #game .dice-turn-wrap::before{
+   content:"✦  LOS JUEGOS DE GONGONIA  ✦";display:block;
+   font:600 clamp(9px,1.45vw,15px)/1.2 Georgia,serif;letter-spacing:.07em;
+   color:#f0d28f;padding-bottom:5px;border-bottom:1px solid #d8b76d66;margin-bottom:5px;
+ }
+ #game .side>.dice.dice-interaction .die-turn{
+   font-size:clamp(15px,2.25vw,21px)!important;line-height:1.12!important;
+   margin:3px auto 0!important;overflow-wrap:anywhere;
+ }
+ #game .side>.status{
+   flex:none;display:block;min-height:0;margin:0;width:100%;
+   padding:clamp(6px,1.8vh,12px) 9px;line-height:1.28;
+   font-size:clamp(12px,1.73vw,16px);overflow-wrap:anywhere;
+ }
+ #game .side>.wide.roster{
+   display:flex;flex-direction:column;flex:1 0 auto;justify-content:center;
+   padding:0 2px;gap:5px;border-radius:0;overflow:visible;
+ }
+ #game .side .players{display:grid;grid-template-columns:1fr;gap:clamp(5px,1.1vh,10px);min-width:0}
+ #game .side .player{
+   display:flex;gap:6px;align-items:center;min-width:0;
+   min-height:clamp(38px,7.5vh,60px);padding:5px 7px;
+   font-size:clamp(12px,1.6vw,15px);line-height:1.15;
+ }
+ #game .side .player b{min-width:0;overflow-wrap:anywhere}
+ #game .side .player .dot{flex:none;width:8px;height:8px}
+ #game .side .player .right{font-size:.95em;white-space:nowrap;flex:none}
+ #game .side>.wide:last-child{
+   flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+   margin:0;padding:0;border:0;
+ }
+ #game .side>.wide:last-child button{
+   padding:4px;min-width:0;min-height:clamp(40px,8vh,52px);
+   font-size:clamp(12px,1.75vw,16px);line-height:1.15;
+ }
+}
+@media screen and (orientation:landscape) and (min-aspect-ratio:1.15/1) and (max-height:520px){
+ #game .side .players{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #game .side .player{gap:4px;padding:4px 5px;font-size:clamp(11px,1.58vw,13px);min-height:35px}
+ #game .side .player .right .goal-label{display:none}
+ #game .side .player .dot{width:7px;height:7px}
+ #game .side .player .realm-detail{display:none}
+ #game .side .player .bot-detail{display:block;font-weight:400;font-size:.94em}
+ #game .side .player .bot-detail::before{content:none}
+ #game .side>.wide.roster>.label{display:none}
+ #game .side>.wide:last-child{gap:5px}
+ #game .side>.wide:last-child button{font-size:clamp(11px,1.65vw,14px)}
+ #game .side .label{font-size:10px}
+ #game .side:before{display:none}
+}
+@media screen and (orientation:landscape) and (min-aspect-ratio:1.15/1) and (max-height:350px){
+ #game:not(.hidden){--die:clamp(58px,21vh,74px)}
+ #game .layout>.panel.side{gap:4px;padding:4px}
+ #game .side>.wide:last-child button{min-height:36px}
+ #game .side>.status{padding:4px 6px;font-size:12px}
+ #game .dice-turn-wrap::before{display:none}
 }
 </style></head><body><main class="app">
 
@@ -1607,11 +1786,11 @@
         <span class="home-volume-fill" data-step="1" style="left:85.64%;top:82.29%;width:1.08%;height:.91%" aria-hidden="true"></span>
         <span class="home-volume-fill" data-step="2" style="left:87.30%;top:81.38%;width:.98%;height:1.82%" aria-hidden="true"></span>
         <span class="home-volume-fill" data-step="3" style="left:88.96%;top:80.60%;width:.98%;height:2.60%" aria-hidden="true"></span>
-        <button id="homeVolumeHitArea" class="home-hotspot home-volume-hit" aria-label="Volumen de música. Toca una de las tres barras para seleccionar 33, 66 o 100 por ciento."></button>
+        <button id="homeVolumeHitArea" class="home-hotspot home-volume-hit" aria-label="Volumen de música. Toca para cambiar el nivel."></button>
       </div>
       <div class="home-landscape-ad" aria-label="Espacio publicitario opcional"></div>
       <button id="homeExactStory" class="home-hotspot" style="left:30%;top:90.8%;width:40%;height:3.6%" aria-label="El origen de los Juegos"></button>
-      <div class="home-landscape-version">Gongonia Works <span aria-hidden="true">•</span> v0.11.3</div>
+      <div class="home-landscape-version">Gongonia Works <span aria-hidden="true">•</span> v0.12.1</div>
     </div>
   </div>
   <div id="homeInfoModal" class="home-modal hidden" role="dialog" aria-modal="true" aria-labelledby="homeInfoTitle">
@@ -1928,7 +2107,7 @@
  <div class="dice-turn-wrap"><div class="label">JUGADOR ACTUAL</div><div id="turn" class="turn die-turn"></div></div>
  <button id="roll" class="primary" type="button">Lanzar dado</button>
 </div>
-<div id="status" class="status wide">Lanza el dado para comenzar.</div><div class="wide"><div class="label">Jugadores</div><div id="players" class="players"></div></div>
+<div id="status" class="status wide">Lanza el dado para comenzar.</div><div class="wide roster"><div class="label">Jugadores</div><div id="players" class="players"></div></div>
 <div class="wide"><button id="back" class="secondary">Menú</button> <button id="restart" class="secondary">Reiniciar</button> <button id="gameMusicToggle" class="secondary" type="button">🔇 Activar música</button> <button id="gameEffectsToggle" class="secondary" type="button">🔊 Efectos activados</button></div>
 </aside></div><p class="note">Durante la partida puedes activar o desactivar la música y los efectos de sonido por separado.</p></section>
 <section id="results" class="panel hidden" aria-live="polite">
@@ -1954,7 +2133,7 @@
  </div>
 </div>
 
-<audio id="introMusic" src="The%20Kelta%20Mountains.mp3" preload="none" loop></audio>
+<audio id="introMusic" src="The%20Kelta%20Mountains.mp3" preload="auto" loop></audio>
 <audio id="gameMusic" src="The%20Routa%20Plains%20of%20A%CC%81nganor%20(Take%202).mp3" preload="none" loop></audio>
 <audio id="victoryTrumpets" src="https://sfxmint.com/dl/trumpet-fanfare-04.mp3" preload="auto"></audio>
 <audio id="victoryCrowd" src="https://sfxmint.com/dl/crowd-cheer-44.mp3" preload="auto"></audio>
@@ -2050,22 +2229,18 @@ const GOAL=pct(627,544), $=id=>document.getElementById(id);
 let players=[],current=0,roll=null,waiting=false,over=false,idseq=0,musicEnabled=true,effectsEnabled=true,botTimer=null,animating=false,animatingPieceId=null,stompingPieceId=null,stompedPieceIds=new Set(),audioContext=null,capturedPieceIds=new Set(),goalFireworksTimer=null,gameStartedAt=0,gameStats={},finishOrder=[],drawState=null,lastStartingTeam=null,matchStatsRecorded=false,victoryQueue=[],victoryTimer=null,victoryCheerTimer=null,victoryActive=false;
 updateDieFace(1);
 const introMusic=$('introMusic'),gameMusic=$('gameMusic');
-/* Volumen maestro: 33 %, 66 % o 100 % de la mezcla original. */
-let musicVolume=0.66;
+/* Volumen del juego, independiente del volumen multimedia del dispositivo. */
+const volumeLevels=[0.25,0.5,1];
+let musicVolume=volumeLevels[1],musicError='',musicRequest=0;
+let activeTrack=introMusic;
 function applyMusicVolume(){
- introMusic.volume=0.56*musicVolume;
- gameMusic.volume=0.48*musicVolume;
- const levels=[0.33,0.66,1];
+ introMusic.volume=gameMusic.volume=musicVolume;
  document.querySelectorAll('.home-volume-fill').forEach((bar,index)=>{
-  bar.classList.toggle('is-active',musicEnabled&&musicVolume>=levels[index]-0.001);
+  bar.classList.toggle('is-active',musicEnabled&&musicVolume>=volumeLevels[index]);
  });
- const hit=$('homeVolumeHitArea');
- if(hit){
-  const state=musicEnabled?Math.round(musicVolume*100):0;
-  hit.setAttribute('aria-label','Volumen actual: '+state+' por ciento. Toca la primera, segunda o tercera barra para elegir 33, 66 o 100 por ciento. Repite el nivel activo para silenciar.');
- }
+ const state=musicEnabled?Math.round(musicVolume*100):0;
+ $('homeVolumeHitArea').setAttribute('aria-label',musicError||'Música al '+state+' por ciento. Toca para cambiar el volumen.');
 }
-introMusic.volume=0.56;gameMusic.volume=0.48;
 function updateMusicButtons(){
  const label=musicError?'⚠️ Reintentar música':musicEnabled?'🔊 Silenciar música':'🔇 Activar música';
  $('musicToggle').textContent=label;
@@ -2073,40 +2248,47 @@ function updateMusicButtons(){
  $('musicToggle').title=musicError||'Música de inicio';
  $('gameMusicToggle').title=musicError||'Música de la partida';
  $('musicStatus').textContent=musicError;
- $('homeVolumeHitArea').setAttribute('aria-label',musicError?'No se pudo iniciar la música. Toca una barra para reintentar.':'Volumen actual: '+(musicEnabled?Math.round(musicVolume*100):0)+' por ciento. Toca una barra para cambiar el nivel; repite el nivel activo para silenciar.');
  applyMusicVolume();
 }
-let musicError='';
+function silenceMusic(){
+ musicRequest++;
+ musicEnabled=false;musicError='';
+ introMusic.pause();gameMusic.pause();
+ updateMusicButtons();
+}
 async function playMusicFor(screen){
- if(!musicEnabled)return false;
  const target=screen==='game'?gameMusic:introMusic;
- const other=screen==='game'?introMusic:gameMusic;
- other.pause();other.currentTime=0;
+ const request=++musicRequest;
+ if(activeTrack!==target){
+  activeTrack.pause();
+  activeTrack.currentTime=0;
+  activeTrack=target;
+ }
+ if(!musicEnabled||document.hidden)return false;
  try{
   target.muted=false;
-  target.volume=(screen==='game'?0.48:0.56)*musicVolume;
+  target.volume=musicVolume;
   await target.play();
+  if(request!==musicRequest)return false;
   musicError='';
   updateMusicButtons();
   return true;
  }catch(e){
+  if(request!==musicRequest||e.name==='NotAllowedError'||e.name==='AbortError')return false;
   musicEnabled=false;
   musicError='No se pudo iniciar el audio. Toca para reintentar.';
   updateMusicButtons();
   return false;
  }
 }
-async function enableMusic(){
- if(musicEnabled){
-  musicEnabled=false;musicError='';
-  introMusic.pause();gameMusic.pause();
-  updateMusicButtons();
-  return;
- }
+function resumeMusic(){
+ if(musicEnabled&&activeTrack.paused&&!document.hidden)playMusicFor(activeTrack===gameMusic?'game':'setup');
+}
+function enableMusic(){
+ if(musicEnabled){silenceMusic();return;}
  musicEnabled=true;musicError='';
  updateMusicButtons();
- const screen=$('game').classList.contains('hidden')?'setup':'game';
- await playMusicFor(screen);
+ resumeMusic();
 }
 $('musicToggle').addEventListener('click',enableMusic);
 $('gameMusicToggle').addEventListener('click',enableMusic);
@@ -2143,41 +2325,31 @@ $('homeExactPurchases').addEventListener('click',()=>showHomeInfo('Compras','El 
 $('homeExactStats').addEventListener('click',openHomeStats);
 $('homeExactSettings').addEventListener('click',()=>showHomeInfo('Ajustes','El selector de idioma permite elegir entre cinco opciones, pero v0.10.1 todavía no traduce los textos. Los demás ajustes se incorporarán por etapas.'));
 
-function enableHomeMusic(){enableMusic();}
-let homeMusicStartedByGesture=false;
-/* En iPadOS el sonido se habilita en el primer toque del usuario. */
-document.addEventListener('pointerdown',e=>{
- if(homeMusicStartedByGesture||!musicEnabled||$('homeScreen').classList.contains('hidden'))return;
- if(e.target.closest('#homeVolumeHitArea'))return;
- homeMusicStartedByGesture=true;
- playMusicFor('setup');
-},{passive:true});
-/* Un solo toque recorre el volumen en una secuencia continua:
-   66 -> silencio -> 33 -> 66 -> 100 -> 66 -> 33 -> silencio -> ... */
-const homeVolumeSequence=[0.66,0,0.33,0.66,1,0.66,0.33,0];
+/* Autoinicio en el WebView local. En navegadores que lo limiten,
+   el primer gesto reintenta sin modificar la preferencia de sonido. */
+resumeMusic();
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  musicRequest++;
+  activeTrack.pause();
+ }else resumeMusic();
+});
+function retryAfterGesture(event){
+ if(!event.target.closest('#homeVolumeHitArea,#musicToggle,#gameMusicToggle'))resumeMusic();
+}
+document.addEventListener('pointerup',retryAfterGesture,{passive:true});
+document.addEventListener('keydown',retryAfterGesture);
+const homeVolumeSequence=[0.5,0,0.25,0.5,1,0.5,0.25,0];
 let homeVolumeSequenceIndex=0;
 $('homeVolumeHitArea').addEventListener('click',()=>{
- homeMusicStartedByGesture=true;
- homeVolumeSequenceIndex=homeVolumeSequenceIndex===7?2:homeVolumeSequenceIndex+1;
- setHomeMusicVolume(homeVolumeSequence[homeVolumeSequenceIndex]);
-});
-function setHomeMusicVolume(level){
- musicError='';
- if(level===0){
-  musicEnabled=false;
-  introMusic.pause();gameMusic.pause();
-  updateMusicButtons();
-  return;
- }
+ if(musicError){enableMusic();return;}
+ homeVolumeSequenceIndex=homeVolumeSequenceIndex===homeVolumeSequence.length-1?2:homeVolumeSequenceIndex+1;
+ const level=homeVolumeSequence[homeVolumeSequenceIndex];
+ if(!level){silenceMusic();return;}
  musicVolume=level;musicEnabled=true;
  updateMusicButtons();
- const screen=$('game').classList.contains('hidden')?'setup':'game';
- const active=screen==='game'?gameMusic:introMusic;
- if(!active.paused)active.volume=(screen==='game'?0.48:0.56)*musicVolume;
- else playMusicFor(screen);
-}
-
-
+ resumeMusic();
+});
 function showHomeInfo(title,body){$('homeInfoTitle').textContent=title;$('homeInfoText').textContent=body;$('homeInfoModal').classList.remove('hidden');$('homeModalOk').focus();}
 function closeHomeInfo(){$('homeInfoModal').classList.add('hidden');}
 
@@ -2986,7 +3158,7 @@ function render(){
  $('roll').textContent=waiting?'Elige ficha':'🎲 Lanzar dado';
  $('die').setAttribute('aria-disabled',String(rollDisabled));
  $('die').setAttribute('aria-label',rollDisabled?'Dado bloqueado mientras eliges una ficha':'Toca el dado para lanzarlo');
- $('players').innerHTML=players.map((p,i)=>'<div class="player '+(i===current&&!over?'current':'')+'"><span class="dot" style="background:'+T[p.team].color+'"></span><b>'+escapeHTML(p.playerName)+(p.isBot?' · '+botModeLabel(p):'')+' — Reino '+T[p.team].name+'</b><span class="right">'+p.pieces.filter(x=>x.progress===56).length+'/4 en meta</span></div>').join('');
+ $('players').innerHTML=players.map((p,i)=>'<div class="player '+(i===current&&!over?'current':'')+'"><span class="dot" style="background:'+T[p.team].color+'"></span><b>'+escapeHTML(p.playerName)+(p.isBot&&p.playerName!==botModeLabel(p)+' '+T[p.team].name?'<span class="bot-detail">'+botModeLabel(p)+'</span>':'')+'<span class="realm-detail"> — Reino '+T[p.team].name+'</span></b><span class="right" title="Fichas en meta">'+p.pieces.filter(x=>x.progress===56).length+'/4<span class="goal-label"> en meta</span></span></div>').join('');
 }
 function showFinalStats(winnerTeam){
  /* Al terminar la partida no se encolan más celebraciones individuales. */
