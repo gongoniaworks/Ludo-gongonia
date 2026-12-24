@@ -447,26 +447,41 @@
   object-fit:cover;object-position:center top;
 }
 #setup .setup-player-panel,#setup .realm-hit{display:none!important}
+/* El dibujo de Volver ya existe en el JPG. El recorte ampliado se superpone
+   al botón impreso y deja libre el título (empieza en el 30 % del ancho). */
 #setup .setup-back{
-  position:absolute!important;left:8px!important;top:8px!important;
-  width:clamp(78px,14vw,112px)!important;height:clamp(38px,7vw,54px)!important;
-  min-width:0!important;min-height:0!important;padding:0!important;
+  --back-width:min(26vw,max(148px,min(16vw,256px)));
+  position:absolute!important;left:0!important;top:0!important;
+  width:var(--back-width)!important;height:calc(var(--back-width) * .38)!important;
+  min-width:48px!important;min-height:48px!important;padding:0!important;
   border:0!important;border-radius:0!important;background:transparent!important;
   box-shadow:none!important;color:transparent!important;font-size:0!important;
   z-index:12;
 }
+#setup .setup-back::before{
+  content:"";position:absolute;left:0;top:min(.5vw,8px);width:100%;
+  aspect-ratio:178/62;pointer-events:none;
+  background:url("assets/consejo-cuatro-reinos.JPG") 0.66274% 2.2869% / 862.92135% auto no-repeat;
+  clip-path:polygon(0 18%,10% 0,87% 0,100% 50%,87% 100%,13% 100%,0 50%);
+}
 #setup .setup-back:focus-visible{outline:3px solid #fff0a2!important;outline-offset:2px}
 #setup .setup-audio{
   position:relative!important;top:auto!important;right:auto!important;
-  grid-column:1/-1;display:flex;justify-content:center;align-items:center;
-  flex-wrap:wrap;gap:8px;margin:0;padding:10px;
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,152px));
+  align-items:center;justify-content:center;gap:0 8px;margin:0;padding:0 6px;
   border:1px solid #d9b46166;border-radius:12px;background:#17121b;
 }
 #setup .setup-audio-button{
-  min-height:42px!important;padding:8px 14px!important;
-  font:600 14px Georgia,serif!important;
+  position:relative;width:100%;min-width:0!important;height:36px!important;
+  min-height:36px!important;margin:6px 0;padding:0 4px!important;
+  font:600 clamp(12px,3.45vw,14px)/1.15 Georgia,serif!important;
 }
-#setup .music-status{flex-basis:100%;text-align:center}
+#setup .setup-audio-button::after{
+  content:"";position:absolute;inset:-7px -1px;
+}
+#setup .setup-audio-button[aria-pressed="false"]{border-color:#998e84!important;color:#dfd9cd!important}
+#setup .music-status{grid-column:1/-1;text-align:center}
+#setup .music-status:not(:empty){padding-bottom:5px}
 #setup .setup-native-player{
   position:relative!important;display:grid!important;
   grid-column:auto;grid-template-columns:24px minmax(0,1fr);
@@ -1613,7 +1628,7 @@
  }
  #homeLandscapeControls #homeExactPlay.home-hotspot{
    --shape:566/106;--scale:180.91873%;--pos:50% 68.32168%;
-   width:78%!important;clip-path:polygon(0 50%,8% 0,92% 0,100% 50%,92% 100%,8% 100%);
+   width:84.24%!important;clip-path:polygon(0 50%,8% 0,92% 0,100% 50%,92% 100%,8% 100%);
  }
  #homeLandscapeControls .home-landscape-actions{
    width:100%;display:grid;grid-template-columns:284fr 286fr 284fr;gap:2%;
@@ -1633,7 +1648,7 @@
  #homeLandscapeControls .home-volume-fill[data-step="3"]{left:94.82%!important;top:26.83%!important;width:1.25%!important;height:50%!important}
  #homeLandscapeControls #homeVolumeHitArea{inset:0!important;width:100%!important;height:100%!important}
  #homeLandscapeControls .home-landscape-ad{
-   --shape:886/110;--scale:115.57562%;--pos:50% 91.37447%;
+   --shape:886/143;
    clip-path:polygon(0 15%,2% 0,98% 0,100% 15%,100% 85%,98% 100%,2% 100%,0 85%);
  }
  #homeLandscapeControls #homeExactStory.home-hotspot{
@@ -1653,6 +1668,47 @@
  #homeLandscapeControls .home-landscape-version span{color:#d2ad6c;padding:0 .45em}
 }
 .player .bot-detail::before{content:" · "}
+/* Ventana vertical del anuncio. La escala es uniforme en ambos ejes.
+   El recorte simétrico afecta solo al paisaje de los extremos. */
+@media (orientation:portrait){
+ #homeLandscapeControls.home-landscape-controls .home-landscape-ad{
+   --gold-edge:linear-gradient(180deg,#ffd576,#c27b26 40%,#ffdf84 60%,#e19530);
+   --bevel:polygon(0 15%,2.4% 0,97.6% 0,100% 15%,100% 85%,97.6% 100%,2.4% 100%,0 85%);
+   display:block!important;background:var(--gold-edge)!important;
+   clip-path:var(--bevel);overflow:hidden;
+ }
+ #homeLandscapeControls .home-landscape-ad::before{
+   content:"";position:absolute;inset:0;
+   background:url("254B8872-2807-4A38-8683-F09BDD31B2BA.png") 50% 91.37447% / 150.24831% auto no-repeat;
+   clip-path:polygon(1px 15.5%,2.5% 1px,97.5% 1px,calc(100% - 1px) 15.5%,calc(100% - 1px) 84.5%,97.5% calc(100% - 1px),2.5% calc(100% - 1px),1px 84.5%);
+ }
+}
+/* En las portadas verticales sin distribución flexible, desplazar el pie
+   dentro del margen inferior para dejar espacio al anuncio más alto. */
+@media (orientation:portrait){
+ @media not all and (max-aspect-ratio:3/5){
+  #homeLandscapeArt #homeExactArt{clip-path:inset(0 0 15.43% 0)}
+  #homeImageShell::before{
+    content:"";position:absolute;inset:84.5% 0 0;
+    background:url("254B8872-2807-4A38-8683-F09BDD31B2BA.png") center 97.98817% / 100% auto no-repeat;
+  }
+  #homeLandscapeControls.home-landscape-controls #homeExactPlay{
+    left:19.22%!important;top:63.3%!important;width:61.56%!important;height:7.453125%!important;
+  }
+  #homeLandscapeControls #homeExactPlay::before{
+    content:"";position:absolute;inset:0 1.513%;
+    background:url("254B8872-2807-4A38-8683-F09BDD31B2BA.png") 50% 68.32168% / 180.91873% auto no-repeat!important;
+    clip-path:polygon(0 50%,8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);
+  }
+  #homeLandscapeControls .home-landscape-ad{
+    position:absolute;top:84.55%;left:6.73828%;width:86.52344%;aspect-ratio:886/143;
+  }
+  #homeLandscapeControls #homeExactStory{top:94%!important;height:3.8%!important}
+ }
+}
+@media (max-aspect-ratio:3/5) and (min-aspect-ratio: 0.565/1){
+ #homeLandscapeControls{gap:2px;padding-top:2px}
+}
 /* Partida horizontal. El tablero se escala como una unidad cuadrada.
    Solo el lateral admite desplazamiento en caso de textos largos. */
 @media screen and (orientation:landscape) and (min-aspect-ratio: 1.15/1){
@@ -2134,7 +2190,7 @@
 </div>
 
 <audio id="introMusic" src="The%20Kelta%20Mountains.mp3" preload="auto" loop></audio>
-<audio id="gameMusic" src="The%20Routa%20Plains%20of%20A%CC%81nganor%20(Take%202).mp3" preload="none" loop></audio>
+<audio id="gameMusic" src="The%20Routa%20Plains%20of%20A%CC%81nganor%20(Take%202).mp3" preload="auto" loop></audio>
 <audio id="victoryTrumpets" src="https://sfxmint.com/dl/trumpet-fanfare-04.mp3" preload="auto"></audio>
 <audio id="victoryCrowd" src="https://sfxmint.com/dl/crowd-cheer-44.mp3" preload="auto"></audio>
 <script>
@@ -2233,8 +2289,41 @@ const introMusic=$('introMusic'),gameMusic=$('gameMusic');
 const volumeLevels=[0.25,0.5,1];
 let musicVolume=volumeLevels[1],musicError='',musicRequest=0;
 let activeTrack=introMusic;
+const MUSIC_FADE_MS=450;
+let mix=null,musicStarting=false;
+function applyGains(){
+ if(!mix){
+  introMusic.volume=gameMusic.volume=musicVolume;
+  return;
+ }
+ mix.from.volume=musicVolume*(1-mix.progress);
+ mix.to.volume=musicVolume*mix.progress;
+}
+function resetTrack(track){
+ track.pause();
+ if(track.currentTime!==0)track.currentTime=0;
+}
+function finishMix(){
+ if(!mix)return;
+ clearTimeout(mix.timer);
+ resetTrack(mix.from);
+ mix=null;
+ applyGains();
+}
+function fadeIntoGame(request){
+ const started=performance.now();
+ function tick(){
+  if(request!==musicRequest||!mix)return;
+  const elapsed=performance.now()-started;
+  mix.progress=Math.min(1,Math.max(0,elapsed/MUSIC_FADE_MS));
+  applyGains();
+  if(mix.progress===1)finishMix();
+  else mix.timer=setTimeout(tick,Math.min(15,Math.max(1,MUSIC_FADE_MS-elapsed)));
+ }
+ tick();
+}
 function applyMusicVolume(){
- introMusic.volume=gameMusic.volume=musicVolume;
+ applyGains();
  document.querySelectorAll('.home-volume-fill').forEach((bar,index)=>{
   bar.classList.toggle('is-active',musicEnabled&&musicVolume>=volumeLevels[index]);
  });
@@ -2243,38 +2332,55 @@ function applyMusicVolume(){
 }
 function updateMusicButtons(){
  const label=musicError?'⚠️ Reintentar música':musicEnabled?'🔊 Silenciar música':'🔇 Activar música';
- $('musicToggle').textContent=label;
+ $('musicToggle').textContent=musicError?'Reintentar música':musicEnabled?'Música activa':'Música inactiva';
+ $('musicToggle').setAttribute('aria-pressed',String(musicEnabled));
  $('gameMusicToggle').textContent=label;
  $('musicToggle').title=musicError||'Música de inicio';
  $('gameMusicToggle').title=musicError||'Música de la partida';
  $('musicStatus').textContent=musicError;
  applyMusicVolume();
 }
-function silenceMusic(){
+function pauseMusic(){
  musicRequest++;
+ musicStarting=false;
+ finishMix();
+ activeTrack.pause();
+}
+function silenceMusic(){
  musicEnabled=false;musicError='';
- introMusic.pause();gameMusic.pause();
+ pauseMusic();
  updateMusicButtons();
 }
 async function playMusicFor(screen){
  const target=screen==='game'?gameMusic:introMusic;
+ if(target===activeTrack&&(musicStarting||!target.paused))return true;
  const request=++musicRequest;
- if(activeTrack!==target){
-  activeTrack.pause();
-  activeTrack.currentTime=0;
-  activeTrack=target;
- }
+ musicStarting=false;
+ finishMix();
+ const previous=activeTrack;
+ activeTrack=target;
+ const fade=target===gameMusic&&previous===introMusic&&musicEnabled&&!document.hidden&&!previous.paused;
+ if(fade){
+  // La pista saliente sigue sonando hasta que play() confirma el arranque.
+  mix={from:previous,to:target,progress:0,timer:0};
+ }else if(previous!==target)resetTrack(previous);
  if(!musicEnabled||document.hidden)return false;
  try{
+  musicStarting=true;
   target.muted=false;
-  target.volume=musicVolume;
+  applyGains();
   await target.play();
   if(request!==musicRequest)return false;
+  musicStarting=false;
+  if(fade)fadeIntoGame(request);
   musicError='';
   updateMusicButtons();
   return true;
  }catch(e){
-  if(request!==musicRequest||e.name==='NotAllowedError'||e.name==='AbortError')return false;
+  if(request!==musicRequest)return false;
+  musicStarting=false;
+  finishMix();
+  if(e.name==='NotAllowedError'||e.name==='AbortError')return false;
   musicEnabled=false;
   musicError='No se pudo iniciar el audio. Toca para reintentar.';
   updateMusicButtons();
@@ -2293,7 +2399,7 @@ function enableMusic(){
 $('musicToggle').addEventListener('click',enableMusic);
 $('gameMusicToggle').addEventListener('click',enableMusic);
 
-function updateEffectsButtons(){const label=effectsEnabled?'🔊 Efectos activados':'🔇 Efectos desactivados';$('effectsToggle').textContent=label;$('gameEffectsToggle').textContent=label;}
+function updateEffectsButtons(){const label=effectsEnabled?'🔊 Efectos activados':'🔇 Efectos desactivados';$('effectsToggle').textContent=effectsEnabled?'Efectos activos':'Efectos inactivos';$('effectsToggle').setAttribute('aria-pressed',String(effectsEnabled));$('gameEffectsToggle').textContent=label;}
 function enableEffects(){effectsEnabled=!effectsEnabled;if(!effectsEnabled)stopVictoryAudio();updateEffectsButtons();}
 $('effectsToggle').addEventListener('click',enableEffects);
 $('gameEffectsToggle').addEventListener('click',enableEffects);
@@ -2329,10 +2435,8 @@ $('homeExactSettings').addEventListener('click',()=>showHomeInfo('Ajustes','El s
    el primer gesto reintenta sin modificar la preferencia de sonido. */
 resumeMusic();
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){
-  musicRequest++;
-  activeTrack.pause();
- }else resumeMusic();
+ if(document.hidden)pauseMusic();
+ else resumeMusic();
 });
 function retryAfterGesture(event){
  if(!event.target.closest('#homeVolumeHitArea,#musicToggle,#gameMusicToggle'))resumeMusic();
