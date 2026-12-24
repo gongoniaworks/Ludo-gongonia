@@ -670,7 +670,7 @@
 #game .primary{background:linear-gradient(180deg,#f1d58e,#bd8d3c);border:1px solid #ffe5a5;color:#2b1b0b;box-shadow:inset 0 1px rgba(255,255,255,.55),0 3px 8px #0005}
 #game .secondary{background:linear-gradient(180deg,#173b5b,#091d33);border:1px solid #c49a51;color:#f8e6bd}
 #game .note{color:#b9c4ce}
-#game:before{content:"LOS JUEGOS DE GONGONIA";display:block;text-align:center;margin:0 0 10px;color:#e9ce91;font:600 clamp(.8rem,1.5vw,1rem) Georgia,serif;letter-spacing:.22em;text-shadow:0 2px 5px #000}
+#game:before{content:var(--games-heading);display:block;text-align:center;margin:0 0 10px;color:#e9ce91;font:600 clamp(.8rem,1.5vw,1rem) Georgia,serif;letter-spacing:.22em;text-shadow:0 2px 5px #000}
 @media (orientation:landscape) and (min-width:700px){
   .app:has(#game:not(.hidden)){max-width:1320px;padding:10px 14px 18px}
   #game .layout{grid-template-columns:minmax(0,1fr) clamp(245px,24vw,310px);gap:16px}
@@ -779,7 +779,7 @@
     radial-gradient(ellipse at 84% 52%,rgba(194,143,58,.10),transparent 38%);
 }
 #game:before{
-  content:"✦  LOS JUEGOS DE GONGONIA  ✦";
+  content:"✦  " var(--games-heading) "  ✦";
   display:block;
   text-align:center;
   margin:0 0 9px;
@@ -1758,7 +1758,7 @@
  }
  #game .side>.dice.dice-interaction .dice-turn-wrap{min-width:0;padding:0}
  #game .dice-turn-wrap::before{
-   content:"✦  LOS JUEGOS DE GONGONIA  ✦";display:block;
+   content:"✦  " var(--games-heading) "  ✦";display:block;
    font:600 clamp(9px,1.45vw,15px)/1.2 Georgia,serif;letter-spacing:.07em;
    color:#f0d28f;padding-bottom:5px;border-bottom:1px solid #d8b76d66;margin-bottom:5px;
  }
@@ -1814,6 +1814,88 @@
  #game .side>.status{padding:4px 6px;font-size:12px}
  #game .dice-turn-wrap::before{display:none}
 }
+
+/* Rótulos sobre la ilustración aprobada. Son parte del mismo control y no capturan pulsaciones. */
+#homeLandscapeArt .home-language-menu{
+ width:clamp(124px,38%,190px)!important;right:2%!important;left:auto!important;
+ z-index:45;overflow-y:auto;overscroll-behavior:contain;
+}
+#homeLanguageMenu .home-language-option{
+ min-height:40px;font:600 14px/1.2 Georgia,serif;padding:5px 8px;gap:7px;
+}
+#homeLanguageMenu [aria-checked=true]{color:#ffdc8e;background:#ffffff12}
+#homeLanguageMenu [aria-checked=true]::after{content:"✓";margin-left:auto}
+#homeLandscapeArt .home-image-language-label{
+ left:75.1%!important;width:15.3%!important;border:none;
+ font:500 clamp(8px,2.45vw,17px)/1 Georgia,serif!important;
+ background:linear-gradient(105deg,#03182e,#00152e);
+}
+#homeImageLanguageLabel[hidden],html[lang=es] .translated-art{display:none!important}
+.translated-art{position:absolute;pointer-events:none;user-select:none;z-index:5;display:grid;
+ align-content:center;text-align:center;box-sizing:border-box;line-height:1;color:#ffebbc;
+ font-family:Georgia,serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+#homeLandscapeControls .home-hotspot:not(.home-volume-hit),#setupBack{container-type:inline-size}
+#homeExactPlay .translated-art{
+ inset:20% 22% 18%;
+ background:linear-gradient(110deg,#ffdc6d99,#fff8bd77 60%,#ffdc6d44),linear-gradient(#ffe88a,#ffc444 56%,#f6a12e);
+ color:#260e04;font:bold 23px/1 Georgia,serif;font-size:11.1cqw;
+ text-shadow:0 1px #fff1aa;border-radius:12%/50%;
+ box-shadow:0 0 4px 2px #ffd46599
+}
+html[lang=de] #homeExactPlay .translated-art{font-size:10.5cqw}
+.home-landscape-actions .translated-art{inset:61% 11% 9%;font:bold 10px/1 Georgia,serif;font-size:8.2cqw;
+ background:linear-gradient(90deg,transparent,#061c36 8%,#061a35 92%,transparent);
+ color:#fff2cb;text-shadow:0 1px 2px #000}
+#homeExactStory .translated-art{left:36%;width:46%;top:50%;transform:translateY(-50%);height:4cqw;
+ background:#12111b;color:#ffe4a0;font-size:3.5cqw}
+#homeImageShell,.home-landscape-music,.home-landscape-ad{container-type:inline-size}
+.home-landscape-music .translated-art{top:11%;height:35%;left:13.4%;width:29%;text-align:left;
+ background:linear-gradient(110deg,#031426,#001934);font-size:2.45cqw;color:#fcf1da}
+.home-landscape-ad .translated-art{
+ top:9%;height:48%;left:23%;width:54%;
+ background:linear-gradient(90deg,transparent,#edf5ff 9%,#f9fcff 50%,#edf5ff 91%,transparent);
+ color:#112857;font-size:2.55cqw;font-weight:bold;
+}
+.home-landscape-ad [data-caption=adInfo]{font-size:2.12cqw;font-weight:normal;margin-top:.44cqw}
+#setup .council-copy{top:0;left:0;width:100%;aspect-ratio:1000/120;container-type:inline-size;display:block}
+.council-copy span{position:absolute;left:35.5%;width:29%;display:block;background:#050b17;text-shadow:0 1px 2px #000}
+.council-copy [data-caption=council1]{top:32%;font-size:2.45cqw;font-weight:bold}
+.council-copy [data-caption=council2]{top:52%;font-size:2.04cqw;font-weight:bold;height:22%;padding-top:.18cqw}
+.council-copy [data-caption=choose]{top:77%;left:37.7%;width:24.6%;font-size:1.16cqw;line-height:1.35;color:white;border-radius:6px}
+#setupBack .translated-art{left:33%;width:49%;height:17cqw;top:calc(min(.5vw,8px) + 9cqw);
+ background:#02152d;color:#fff1cc;font:600 11px/1 Georgia,serif;font-size:11.1cqw}
+@media (orientation:landscape) and (min-aspect-ratio:1.15/1){
+ #homeLandscapeArt{container-type:inline-size}
+ #homeLandscapeArt .home-image-language-label{font-size:2.5cqw!important}
+ #homeExactStory .translated-art{left:32%;width:48%;height:5.5cqw;top:48%;font-size:4.2cqw}
+ .home-landscape-ad .translated-art{left:26%;width:48%;font-size:2.5cqw;height:48%}
+ .home-landscape-ad [data-caption=adInfo]{font-size:2cqw}
+}
+@media not all and (max-aspect-ratio:3/5){
+ @media not all and (orientation:landscape) and (min-aspect-ratio:1.15/1){
+  #homeExactStory .translated-art{left:23%;width:70%;height:7.4cqw;font-size:5.6cqw;top:43%}
+  .home-landscape-music .translated-art{left:18%;top:79.6%;height:1.85%;width:26%;font-size:2.1cqw}
+  .home-landscape-actions .translated-art{inset:84.5% 11% -12%;font-size:8cqw}
+  #homeLandscapeArt .home-image-language-label{font-size:2.5cqw!important}
+ }
+}
+@media(max-width:400px){
+ html:not([lang=es]) #setup .setup-mode-hit{padding-left:4px;padding-right:4px;font-size:12px!important}
+ html:not([lang=es]) #game .side>.wide:last-child button{overflow-wrap:anywhere}
+}
+
+@media (orientation:landscape) and (min-aspect-ratio:1.15/1){
+ .home-landscape-ad{position:relative}
+}
+
+#homeLanguageMenu .home-language-option{justify-content:flex-start}
+@media (max-aspect-ratio:3/5){#homeExactStory .translated-art{left:35.6%;width:46%;height:4.05cqw}}
+@media (orientation:landscape) and (max-aspect-ratio:1.14999/1){
+ #homeLandscapeControls.home-landscape-controls .home-landscape-ad{
+  display:block!important;position:absolute;left:6.7%;top:84.8%;height:7%;width:86.6%
+ }
+}
+
 </style></head><body><main class="app">
 
 <section id="homeScreen" class="home-screen" aria-label="Pantalla de inicio de LUDO">
@@ -1824,28 +1906,28 @@
       <button id="homeExactLanguageHeader" class="home-hotspot" style="left:68.5%;top:1.1%;width:29%;height:5.2%" aria-label="Abrir selector de idiomas" aria-expanded="false"></button>
       <span id="homeImageLanguageLabel" class="home-image-language-label" hidden>Español</span>
       <div id="homeLanguageMenu" class="home-language-menu" hidden role="menu" aria-label="Seleccionar idioma">
-        <button class="home-language-option" data-language="es" data-label="Español" role="menuitem">🇻🇪 <span>Español</span></button>
-        <button class="home-language-option" data-language="it" data-label="Italiano" role="menuitem">🇮🇹 <span>Italiano</span></button>
-        <button class="home-language-option" data-language="en" data-label="Inglés" role="menuitem">🇺🇸 <span>Inglés</span></button>
-        <button class="home-language-option" data-language="de" data-label="Alemán" role="menuitem">🇩🇪 <span>Alemán</span></button>
-        <button class="home-language-option" data-language="fr" data-label="Francés" role="menuitem">🇨🇵 <span>Francés</span></button>
+        <button class="home-language-option" data-language="es" data-label="Español" role="menuitemradio">🇻🇪 <span>Español</span></button>
+        <button class="home-language-option" data-language="it" data-label="Italiano" role="menuitemradio">🇮🇹 <span>Italiano</span></button>
+        <button class="home-language-option" data-language="en" data-label="Inglés" role="menuitemradio">🇺🇸 <span>Inglés</span></button>
+        <button class="home-language-option" data-language="de" data-label="Alemán" role="menuitemradio">🇩🇪 <span>Alemán</span></button>
+        <button class="home-language-option" data-language="fr" data-label="Francés" role="menuitemradio">🇫🇷 <span>Francés</span></button>
       </div>
     </div>
     <div id="homeLandscapeControls" class="home-landscape-controls" aria-label="Controles principales">
-      <button id="homeExactPlay" class="home-hotspot" style="left:21.5%;top:62.7%;width:57%;height:6.9%" aria-label="Jugar"></button>
+      <button id="homeExactPlay" class="home-hotspot" style="left:21.5%;top:62.7%;width:57%;height:6.9%" aria-label="Jugar"><span class="translated-art" aria-hidden="true" data-caption="play" data-upper></span></button>
       <div class="home-landscape-actions">
-        <button id="homeExactPurchases" class="home-hotspot" style="left:5.6%;top:69.9%;width:28%;height:7.1%" aria-label="Compras"></button>
-        <button id="homeExactStats" class="home-hotspot" style="left:36%;top:69.9%;width:28%;height:7.1%" aria-label="Estadísticas"></button>
-        <button id="homeExactSettings" class="home-hotspot" style="left:66%;top:69.9%;width:28.5%;height:7.1%" aria-label="Ajustes"></button>
+        <button id="homeExactPurchases" class="home-hotspot" style="left:5.6%;top:69.9%;width:28%;height:7.1%" aria-label="Compras"><span class="translated-art" aria-hidden="true" data-caption="store" data-upper></span></button>
+        <button id="homeExactStats" class="home-hotspot" style="left:36%;top:69.9%;width:28%;height:7.1%" aria-label="Estadísticas"><span class="translated-art" aria-hidden="true" data-caption="stats" data-upper></span></button>
+        <button id="homeExactSettings" class="home-hotspot" style="left:66%;top:69.9%;width:28.5%;height:7.1%" aria-label="Ajustes"><span class="translated-art" aria-hidden="true" data-caption="settings" data-upper></span></button>
       </div>
-      <div class="home-landscape-music" aria-label="Música y volumen">
+      <div class="home-landscape-music" aria-label="Música y volumen"><span class="translated-art" aria-hidden="true" data-caption="now"></span>
         <span class="home-volume-fill" data-step="1" style="left:85.64%;top:82.29%;width:1.08%;height:.91%" aria-hidden="true"></span>
         <span class="home-volume-fill" data-step="2" style="left:87.30%;top:81.38%;width:.98%;height:1.82%" aria-hidden="true"></span>
         <span class="home-volume-fill" data-step="3" style="left:88.96%;top:80.60%;width:.98%;height:2.60%" aria-hidden="true"></span>
         <button id="homeVolumeHitArea" class="home-hotspot home-volume-hit" aria-label="Volumen de música. Toca para cambiar el nivel."></button>
       </div>
-      <div class="home-landscape-ad" aria-label="Espacio publicitario opcional"></div>
-      <button id="homeExactStory" class="home-hotspot" style="left:30%;top:90.8%;width:40%;height:3.6%" aria-label="El origen de los Juegos"></button>
+      <div class="home-landscape-ad" aria-label="Espacio publicitario opcional"><span class="translated-art" aria-hidden="true"><span data-caption="ad" data-upper></span><span data-caption="adInfo"></span></span></div>
+      <button id="homeExactStory" class="home-hotspot" style="left:30%;top:90.8%;width:40%;height:3.6%" aria-label="El origen de los Juegos"><span class="translated-art" aria-hidden="true" data-caption="history"></span></button>
       <div class="home-landscape-version">Gongonia Works <span aria-hidden="true">•</span> v0.12.1</div>
     </div>
   </div>
@@ -1926,11 +2008,12 @@
 <section id="setup" class="setup-screen hidden" aria-label="El Consejo de los Cuatro Reinos">
   <div class="setup-artboard" id="setupArtboard">
     <img class="setup-background" src="assets/consejo-cuatro-reinos.JPG" alt="El Consejo de los Cuatro Reinos: Gongonia, Kelta, Brunia y Routa" draggable="false">
+    <div class="translated-art council-copy" aria-hidden="true"><span data-caption="council1" data-upper></span><span data-caption="council2" data-upper></span><span data-caption="choose"></span></div>
     <div class="setup-player-panel" data-team="red"><span class="setup-panel-title">JUGADOR 1</span><span class="setup-panel-realm">GONGONIA</span></div>
     <div class="setup-player-panel" data-team="blue"><span class="setup-panel-title">JUGADOR 2</span><span class="setup-panel-realm">KELTA</span></div>
     <div class="setup-player-panel" data-team="green"><span class="setup-panel-title">JUGADOR 3</span><span class="setup-panel-realm">BRUNIA</span></div>
     <div class="setup-player-panel" data-team="yellow"><span class="setup-panel-title">JUGADOR 4</span><span class="setup-panel-realm">ROUTA</span></div>
-    <button id="setupBack" class="setup-back" type="button" aria-label="Volver al menú principal">Volver</button>
+    <button id="setupBack" class="setup-back" type="button" aria-label="Volver al menú principal"><span class="translated-art" aria-hidden="true" data-caption="back"></span></button>
 
     <div class="setup-audio" aria-label="Controles de sonido">
       <span id="musicLabel" class="setup-sr-only">Música de inicio: The Kelta Mountains</span>
@@ -2195,6 +2278,235 @@
 <audio id="victoryCrowd" src="https://sfxmint.com/dl/crowd-cheer-44.mp3" preload="auto"></audio>
 <script>
 (()=>{
+// Catálogo local. Columnas en el mismo orden que LANGS. Los nombres escritos por el jugador no se traducen.
+const LANGS=['es','it','en','de','fr'];
+const NATIVE=['Español','Italiano','English','Deutsch','Français'];
+const LANGUAGE_KEY='ludoGongoniaLanguageV1';
+const COPY={
+ games:["Los Juegos de Gongonia","I Giochi di Gongonia","The Games of Gongonia","Die Spiele von Gongonia","Les Jeux de Gongonia"],
+ path:["El camino de la concordia","La via della concordia","The Path of Concord","Der Weg zur Eintracht","Le chemin de la concorde"],
+ home:["Pantalla de inicio de Ludo","Schermata iniziale di Ludo","Ludo home screen","Ludo-Startseite","Écran d’accueil de Ludo"],
+ controls:["Controles principales","Comandi principali","Main controls","Hauptmenü","Commandes principales"],
+ lang:["Seleccionar idioma","Scegli la lingua","Choose language","Sprache wählen","Choisir la langue"],
+ balance:["Saldo GNG","Saldo GNG","GNG balance","GNG-Guthaben","Solde GNG"],
+ balanceInfo:["El saldo de 0 GNG es ilustrativo. No hay una cartera conectada ni se pueden realizar operaciones.","Il saldo di 0 GNG è illustrativo. Nessun portafoglio è collegato e non sono disponibili transazioni.","The 0 GNG balance is for display only. No wallet is connected and transactions are unavailable.","Die Anzeige von 0 GNG ist ein Beispiel. Es ist keine Wallet verbunden und es sind keine Transaktionen möglich.","Le solde de 0 GNG est donné à titre indicatif. Aucun portefeuille n’est connecté et les transactions ne sont pas disponibles."],
+ play:["Jugar","Gioca","Play","Spielen","Jouer"],
+ store:["Compras","Negozio","Shop","Shop","Boutique"],
+ storeInfo:["La tienda estará disponible en una próxima versión.","Il negozio sarà disponibile in una versione futura.","The shop will open in a future version.","Der Shop wird in einer späteren Version verfügbar sein.","La boutique sera disponible dans une prochaine version."],
+ stats:["Estadísticas","Statistiche","Statistics","Statistik","Statistiques"],
+ settings:["Ajustes","Opzioni","Settings","Optionen","Options"],
+ settingsInfo:["Elige el idioma en la esquina superior derecha del inicio. Tu elección se guarda en este dispositivo.","Scegli la lingua in alto a destra nella schermata iniziale. La scelta viene salvata su questo dispositivo.","Choose a language at the top right of the home screen. Your choice is saved on this device.","Wähle die Sprache oben rechts auf der Startseite. Deine Auswahl wird auf diesem Gerät gespeichert.","Choisis la langue en haut à droite de l’écran d’accueil. Ton choix est enregistré sur cet appareil."],
+ history:["El origen de los Juegos","L’origine dei Giochi","Origins of the Games","Ursprung der Spiele","L’origine des Jeux"],
+ now:["Sonando ahora","In ascolto","Now playing","Aktueller Titel","En écoute"],
+ ad:["Espacio publicitario","Spazio pubblicitario","Ad space","Werbefläche","Espace publicitaire"],
+ adInfo:["Anuncio opcional y adaptable","Annuncio facoltativo e adattabile","Optional, adjustable ad","Optionale, anpassbare Anzeige","Annonce facultative et adaptable"],
+ close:["Cerrar","Chiudi","Close","Schließen","Fermer"],
+ back:["Volver","Indietro","Back","Zurück","Retour"],
+ menu:["Menú","Menu","Menu","Menü","Menu"],
+ main:["Volver al menú","Torna al menu","Back to menu","Zurück zum Menü","Retour au menu"],
+ statsTitle:["Estadísticas de Gongonia","Statistiche di Gongonia","Gongonia statistics","Gongonia-Statistik","Statistiques de Gongonia"],
+ statsSub:["La historia de las partidas en este dispositivo","La storia delle partite su questo dispositivo","Game history on this device","Partien auf diesem Gerät","Historique des parties sur cet appareil"],
+ played:["Partidas jugadas","Partite giocate","Games played","Gespielte Partien","Parties jouées"],
+ time:["Tiempo total de juego","Tempo di gioco totale","Total playing time","Gesamte Spielzeit","Temps de jeu total"],
+ average:["Jugadores promedio","Media giocatori","Average players","Spieler pro Partie","Joueurs par partie"],
+ best:["Reino más victorioso","Regno con più vittorie","Most wins","Meiste Siege","Royaume le plus titré"],
+ none:["Sin datos","Nessun dato","No data","Keine Daten","Aucune donnée"],
+ tied:["Empate","Parità","Tie","Gleichstand","Égalité"],
+ local:["Estadísticas guardadas únicamente en este dispositivo.","Le statistiche sono salvate solo su questo dispositivo.","Statistics are stored only on this device.","Die Statistik wird nur auf diesem Gerät gespeichert.","Les statistiques sont enregistrées uniquement sur cet appareil."],
+ art:["Un viajero contempla un camino hacia un gran castillo entre montañas al atardecer.","Al tramonto un viandante osserva la strada che conduce a un castello tra i monti.","At sunset, a traveller looks down a road to a castle in the mountains.","Im Abendlicht blickt ein Reisender auf den Weg zu einer Burg in den Bergen.","Au crépuscule, un voyageur contemple la route qui mène à un château dans les montagnes."],
+ council1:["El Consejo","Il Consiglio","The Council","Der Rat","Le Conseil"],
+ council2:["de los Cuatro Reinos","dei Quattro Regni","of the Four Realms","der Vier Reiche","des Quatre Royaumes"],
+ choose:["Elige tu reino y prepara a tus campeones","Scegli il regno e prepara i campioni","Choose a realm and ready your champions","Wähle dein Reich und rüste deine Helden","Choisis ton royaume et prépare tes champions"],
+ sound:["Controles de sonido","Comandi audio","Sound controls","Tonoptionen","Commandes audio"],
+ intro:["Música de inicio","Musica del menu","Menu music","Menümusik","Musique du menu"],
+ matchMusic:["Música de la partida","Musica di gioco","Game music","Spielmusik","Musique de jeu"],
+ level:["Música al {0} %. Toca para cambiar el volumen.","Musica al {0}%. Tocca per cambiare il volume.","Music at {0}%. Tap to change the volume.","Musik bei {0} %. Tippen, um die Lautstärke zu ändern.","Musique à {0} %. Touche pour régler le volume."],
+ retry:["Reintentar música","Riprova musica","Retry music","Musik neu starten","Relancer la musique"],
+ musicOn:["Música activa","Musica attiva","Music on","Musik an","Musique activée"],
+ musicOff:["Música inactiva","Musica spenta","Music off","Musik aus","Musique coupée"],
+ fxOn:["Efectos activos","Effetti attivi","Effects on","Effekte an","Effets activés"],
+ fxOff:["Efectos inactivos","Effetti spenti","Effects off","Effekte aus","Effets coupés"],
+ mute:["Silenciar música","Silenzia musica","Mute music","Musik aus","Couper la musique"],
+ unmute:["Activar música","Attiva musica","Play music","Musik an","Activer la musique"],
+ musicError:["No se pudo iniciar el audio. Toca para reintentar.","Audio non disponibile. Tocca per riprovare.","Couldn’t start audio. Tap to retry.","Ton konnte nicht gestartet werden. Zum Wiederholen tippen.","Impossible de lancer le son. Touche pour réessayer."],
+ player:["Jugador","Giocatore","Player","Spieler","Joueur"],
+ name:["Nombre del jugador {0}","Nome del giocatore {0}","Player {0} name","Name von Spieler {0}","Nom du joueur {0}"],
+ mode:["Control de {0}","Controllo di {0}","Controller for {0}","Steuerung für {0}","Contrôle de {0}"],
+ select:["Seleccionar {0}","Scegli {0}","Choose {0}","{0} wählen","Choisir {0}"],
+ human:["Persona","Persona","Human","Mensch","Humain"],
+ bot:["Bot básico","Bot base","Basic bot","Einfacher Bot","Bot simple"],
+ strategic:["Bot avanzado","Bot esperto","Advanced bot","Profi-Bot","Bot avancé"],
+ botLabel:["Bot estratégico","Bot stratega","Strategic bot","Strategie-Bot","Bot stratège"],
+ empty:["Vacío","Vuoto","Empty","Frei","Libre"],
+ count:["Reinos participantes {0} · mínimo 2","Regni in gioco {0} · minimo 2","Realms in play {0} · minimum 2","Reiche im Spiel {0} · mindestens 2","Royaumes en jeu {0} · minimum 2"],
+ start:["Comenzar los Juegos","Inizia i Giochi","Begin the Games","Spiele beginnen","Commencer les Jeux"],
+ draw:["El sorteo de salida","Il sorteggio iniziale","Who goes first?","Wer beginnt?","Qui commence ?"],
+ drawDie:["Dado del sorteo","Dado del sorteggio","Opening die","Startwürfel","Dé du tirage"],
+ dieAlt:["Dado de marfil y oro con puntos rojo rubí","Dado in avorio e oro con punti rosso rubino","Ivory and gold die with ruby-red pips","Würfel aus Elfenbein und Gold mit rubinroten Augen","Dé en ivoire et or aux points rouge rubis"],
+ dieValue:["Resultado del dado · {0}","Risultato del dado · {0}","Roll · {0}","Wurf · {0}","Résultat du dé · {0}"],
+ drawIntro:["Todos los reinos participantes lanzan un dado. El resultado más alto comienza.","Ogni regno tira il dado. Inizia chi ottiene il numero più alto.","Each realm rolls the die. The highest roll goes first.","Jedes Reich würfelt. Die höchste Zahl beginnt.","Chaque royaume lance le dé. Le plus grand nombre commence."],
+ tiebreak:["Hay empate en el valor más alto. Repiten únicamente {0}.","Parità al primo posto. Tirano di nuovo solo {0}.","The highest roll is tied. Only these realms roll again — {0}.","Gleichstand an der Spitze. Erneut würfeln dürfen nur {0}.","Égalité en tête. Seuls les royaumes suivants rejouent — {0}."],
+ round:["Primera ronda","Primo turno","First round","Erste Runde","Premier tour"],
+ tieRound:["Desempate {0}","Spareggio {0}","Tiebreak {0}","Stechen {0}","Départage {0}"],
+ first:["{0} obtiene el primer turno.","{0} inizia la partita.","{0} goes first.","{0} beginnt.","{0} joue en premier."],
+ drawDone:["¡Sorteo terminado! El orden normal continuará después del primer turno.","Sorteggio concluso! Dopo il primo turno si segue l’ordine normale.","The draw is complete! Normal play order follows the first turn.","Die Reihenfolge steht fest! Nach dem ersten Zug gilt die normale Spielreihenfolge.","Tirage terminé ! Après le premier tour, le jeu reprend dans l’ordre habituel."],
+ begin:["Comenzar partida","Inizia partita","Start game","Partie starten","Commencer la partie"],
+ toRoll:["Turno de lanzamiento de {0}","Tocca a {0}","{0} to roll","{0} würfelt","Au tour de {0}"],
+ drawHint:["Pulsa «Lanzar dado» para obtener el resultado de este reino.","Premi «Tira il dado» per questo regno.","Tap “Roll die” to roll for this realm.","Tippe auf „Würfeln“, um für dieses Reich zu würfeln.","Appuie sur « Lancer le dé » pour ce royaume."],
+ auto:["{0} lanzará automáticamente.","{0} tirerà il dado in automatico.","{0} will roll automatically.","{0} würfelt automatisch.","{0} lancera le dé automatiquement."],
+ botTurn:["Turno del bot","Turno del bot","Bot’s turn","Bot am Zug","Tour du bot"],
+ roll:["Lanzar dado","Tira il dado","Roll die","Würfeln","Lancer le dé"],
+ rolling:["El dado está girando…","Il dado rotola…","Rolling…","Der Würfel rollt…","Le dé roule…"],
+ highest:["El resultado más alto fue {0}.","Il risultato più alto è {0}.","The highest roll was {0}.","Höchster Wurf war {0}.","Le meilleur lancer est {0}."],
+ tie:["Empate con {0}. Solo los reinos empatados vuelven a lanzar.","Parità con {0}. Solo i regni a pari merito tirano di nuovo.","Tie on {0}. Only the tied realms roll again.","Gleichstand bei {0}. Nur die beteiligten Reiche würfeln erneut.","Égalité à {0}. Seuls les royaumes à égalité relancent."],
+ red:["Rojo","Rosso","Red","Rot","Rouge"],
+ blue:["Azul","Blu","Blue","Blau","Bleu"],
+ green:["Verde","Verde","Green","Grün","Vert"],
+ yellow:["Amarillo","Giallo","Yellow","Gelb","Jaune"],
+ realm:["Reino","Regno","Realm","Reich","Royaume"],
+ redRealm:["Reino Rojo","Regno Rosso","Red Realm","Rotes Reich","Royaume rouge"],
+ blueRealm:["Reino Azul","Regno Blu","Blue Realm","Blaues Reich","Royaume bleu"],
+ yellowRealm:["Reino Amarillo","Regno Giallo","Yellow Realm","Gelbes Reich","Royaume jaune"],
+ greenRealm:["Reino Verde","Regno Verde","Green Realm","Grünes Reich","Royaume vert"],
+ defaultHuman:["Jugador {0}","Giocatore {0}","{0} Player","Spieler {0}","Joueur {0}"],
+ defaultBot:["Bot {0}","Bot {0}","{0} Bot","Bot {0}","Bot {0}"],
+ defaultPro:["Bot estratégico {0}","Bot stratega {0}","{0} Strategic Bot","Strategie-Bot {0}","Bot stratège {0}"],
+ board:["Tablero de Ludo de Gongonia","Tabellone di Ludo di Gongonia","Gongonia Ludo board","Ludo-Spielbrett von Gongonia","Plateau de Ludo de Gongonia"],
+ pieces:["Fichas en esta casilla · {0}","Pedine sulla casella · {0}","Pieces on this square · {0}","Figuren auf diesem Feld · {0}","Pions sur cette case · {0}"],
+ piece:["{0}, ficha {1}","{0}, pedina {1}","{0}, piece {1}","{0}, Figur {1}","{0}, pion {1}"],
+ current:["Jugador actual","Giocatore di turno","Current player","Am Zug","Joueur actuel"],
+ players:["Jugadores","Giocatori","Players","Spieler","Joueurs"],
+ restart:["Reiniciar","Ricomincia","Restart","Neustart","Recommencer"],
+ confirm:["¿Reiniciar partida?","Ricominciare la partita?","Restart this game?","Partie neu starten?","Recommencer la partie ?"],
+ musicNote:["Durante la partida puedes activar o desactivar la música y los efectos de sonido por separado.","Durante la partita puoi attivare o disattivare la musica e gli effetti separatamente.","You can switch music and sound effects on or off separately while playing.","Während der Partie kannst du Musik und Effekte getrennt ein- und ausschalten.","Pendant la partie, tu peux activer ou couper séparément la musique et les effets sonores."],
+ firstMove:["Turno de {0} — {1}. Lanza el dado. Necesitas un 1 o un 6 para sacar una ficha.","Tocca a {0} — {1}. Tira il dado. Per uscire serve 1 o 6.","{0} — {1}. Roll a 1 or 6 to bring a piece out.","{0} — {1} ist am Zug. Würfle eine 1 oder 6, um eine Figur ins Spiel zu bringen.","À {0} de jouer — {1}. Lance le dé. Il faut un 1 ou un 6 pour sortir un pion."],
+ turn:["Turno de {0} — {1}. Lanza el dado.","Tocca a {0} — {1}. Tira il dado.","{0} — {1}. Roll the die.","{0} — {1} ist am Zug. Jetzt würfeln.","À {0} de jouer — {1}. Lance le dé."],
+ choosePiece:["Elige ficha","Scegli una pedina","Choose a piece","Figur wählen","Choisis un pion"],
+ locked:["Dado bloqueado mientras eliges una ficha","Dado bloccato durante la scelta della pedina","Die locked while choosing a piece","Würfel während der Auswahl gesperrt","Dé bloqué pendant le choix du pion"],
+ tap:["Toca el dado para lanzarlo","Tocca il dado per tirarlo","Tap the die to roll","Zum Würfeln auf den Würfel tippen","Touche le dé pour le lancer"],
+ goal:["En meta","Al traguardo","Finished","Im Ziel","À l’arrivée"],
+ goalTitle:["Fichas en meta","Pedine al traguardo","Pieces at the finish","Figuren im Ziel","Pions arrivés"],
+ noMoveExtra:["Salió {0}. No puedes mover. Tienes otra tirada.","È uscito {0}. Nessuna mossa possibile. Tira ancora.","You rolled {0}. No moves available. Roll again.","Eine {0}. Kein Zug möglich. Würfle noch einmal.","Résultat · {0}. Aucun coup possible. Relance le dé."],
+ pass:["{0} no tiene movimiento posible. Termina su turno.","{0} non può muovere. Il turno finisce.","{0} has no legal move. Turn over.","{0} kann nicht ziehen. Der Zug endet.","{0} ne peut pas jouer. Son tour est terminé."],
+ move:["Salió {0}. Toca una ficha resaltada para moverla.","È uscito {0}. Tocca una pedina evidenziata per muoverla.","You rolled {0}. Tap a highlighted piece to move it.","Eine {0}. Tippe auf eine markierte Figur, um sie zu ziehen.","Résultat · {0}. Touche un pion en surbrillance pour le déplacer."],
+ arrived:["¡{0} — {1} completó sus fichas! Puesto de llegada · {2}.","{0} — {1} ha portato tutte le pedine al traguardo! Posizione · {2}.","{0} — {1} finished with all four pieces! Place · {2}.","{0} — {1} hat alle Figuren ins Ziel gebracht! Platz {2}.","{0} — {1} a ramené ses quatre pions ! Rang · {2}."],
+ capture:["{0} ({1}) devuelve a la base una ficha de {2} ({3}).","{0} ({1}) rimanda alla base una pedina di {2} ({3}).","{0} ({1}) sends one piece belonging to {2} ({3}) back to base.","{0} ({1}) schickt eine Figur von {2} ({3}) zurück zur Basis.","{0} ({1}) renvoie un pion de {2} ({3}) à sa base."],
+ captures:["{0} ({1}) devuelve a la base {4} fichas de {2} ({3}).","{0} ({1}) rimanda alla base {4} pedine di {2} ({3}).","{0} ({1}) sends {4} pieces belonging to {2} ({3}) back to base.","{0} ({1}) schickt {4} Figuren von {2} ({3}) zurück zur Basis.","{0} ({1}) renvoie {4} pions de {2} ({3}) à leur base."],
+ rolled:["tirada de {0}","tiro da {0}","roll of {0}","Wurf von {0}","jet de {0}"],
+ took:["captura","cattura","capture","Schlag","capture"],
+ reached:["llegada a la meta","arrivo al traguardo","piece at the finish","Zieleinlauf","arrivée d’un pion"],
+ extra:["{0} — {1} obtiene otra tirada ({2}).","{0} — {1} tira ancora ({2}).","{0} — {1} gets another roll ({2}).","{0} — {1} darf erneut würfeln ({2}).","{0} — {1} rejoue ({2})."],
+ done:["Partida terminada. ¡Gracias por jugar Ludo de Gongonia!","Partita terminata. Grazie per aver giocato a Ludo di Gongonia!","Game over. Thank you for playing Ludo of Gongonia!","Spiel vorbei. Danke, dass du Ludo von Gongonia gespielt hast!","Partie terminée. Merci d’avoir joué au Ludo de Gongonia !"],
+ victory:["¡Victoria!","Vittoria!","Victory!","Sieg!","Victoire !"],
+ winner:["Ganador","Vincitore","Winner","Sieger","Vainqueur"],
+ won:["¡Victoria de {0} — {1} {2}!","Vince {0} — {1} {2}!","{0} wins — {1} {2}!","{0} gewinnt — {1} {2}!","Victoire de {0} — {1} {2} !"],
+ chronicle:["Crónicas de la partida","Cronaca della partita","Game chronicles","Spielbericht","Chronique de la partie"],
+ duration:["Duración total","Durata totale","Total time","Spieldauer","Durée totale"],
+ rank:["Llegada","Posizione","Place","Platz","Rang"],
+ rolls:["Tiradas","Tiri","Rolls","Würfe","Lancers"],
+ moves:["Movimientos","Mosse","Moves","Züge","Déplacements"],
+ rivals:["Capturas realizadas y reino capturado","Catture per regno avversario","Captures by opposing realm","Geschlagene Figuren nach Reich","Prises par royaume adverse"],
+ place1:["1.º lugar","1º posto","1st place","1. Platz","1ʳᵉ place"],
+ place2:["2.º lugar","2º posto","2nd place","2. Platz","2ᵉ place"],
+ place3:["3.º lugar","3º posto","3rd place","3. Platz","3ᵉ place"],
+ place4:["4.º lugar","4º posto","4th place","4. Platz","4ᵉ place"],
+ unfinished:["No completó","Non conclusa","Did not finish","Nicht beendet","Non terminé"],
+ notes:["El puesto depende del orden en que cada reino completó sus cuatro fichas. «No completó» indica que la partida terminó antes de que ese reino llegara a la meta. Las capturas se muestran por reino rival.","La classifica segue l’ordine in cui i regni hanno portato al traguardo tutte e quattro le pedine. «Non conclusa» indica che la partita è terminata prima dell’arrivo di tutte le pedine di quel regno. Le catture sono raggruppate per regno avversario.","Realms are ranked in the order in which all four pieces finished. “Did not finish” means the game ended before that realm brought all four pieces home. Captures are listed by opposing realm.","Die Platzierung richtet sich danach, wann alle vier Figuren eines Reiches im Ziel waren. „Nicht beendet“ bedeutet, dass die Partie vorher endete. Geschlagene Figuren sind nach gegnerischem Reich aufgelistet.","Le classement dépend de l’ordre d’arrivée de la quatrième pièce de chaque royaume. « Non terminé » indique que la partie a pris fin avant l’arrivée de tous les pions de ce royaume. Les prises sont regroupées par royaume adverse."],
+ new:["Nueva partida","Nuova partita","New game","Neue Partie","Nouvelle partie"],
+ story0:["Cuenta la tradición que, hace muchos siglos, los reinos de Gongonia, Kelta, Brunia y Routa atravesaron una época de rivalidades y desconfianza. Cada reino defendía sus propios intereses, y las disputas amenazaban con quebrar los lazos que unían a sus pueblos.","La tradizione narra che molti secoli fa i regni di Gongonia, Kelta, Brunia e Routa attraversarono un’epoca di rivalità e diffidenza. Ciascun regno difendeva i propri interessi e le contese minacciavano di spezzare i legami fra i loro popoli.","Legend has it that many centuries ago, the realms of Gongonia, Kelta, Brunia and Routa lived through a time of rivalry and mistrust. Each realm defended its own interests, and their disputes threatened to break the bonds between their peoples.","Der Überlieferung nach herrschten vor vielen Jahrhunderten zwischen Gongonia, Kelta, Brunia und Routa Rivalität und Misstrauen. Jedes Reich verteidigte seine eigenen Interessen. Die Streitigkeiten drohten das Band zwischen den Völkern zu zerreißen.","Selon la tradition, il y a bien des siècles, les royaumes de Gongonia, Kelta, Brunia et Routa traversèrent une époque de rivalités et de méfiance. Chacun défendait ses intérêts et les querelles menaçaient de rompre les liens entre leurs peuples."],
+ story1:["Para preservar la paz y fortalecer la unión entre sus tierras, los antiguos sabios propusieron una prueba diferente a cualquier batalla: una competición en la que los representantes de los cuatro reinos recorrerían un mismo camino, guiados por el azar, la paciencia y la estrategia.","Per preservare la pace e rinsaldare l’unione fra le loro terre, gli antichi saggi proposero una prova diversa da ogni battaglia. In una gara, i rappresentanti dei quattro regni avrebbero percorso la stessa via, guidati dal caso, dalla pazienza e dalla strategia.","To preserve the peace and bring their lands closer together, the sages of old proposed a trial unlike any battle. The champions of the four realms would compete along a single path, guided by chance, patience and strategy.","Um den Frieden zu wahren und den Zusammenhalt zu stärken, schlugen die alten Weisen eine Prüfung vor, die keiner Schlacht glich. In einem Wettstreit sollten die Vertreter der vier Reiche denselben Weg zurücklegen, geleitet von Zufall, Geduld und Strategie.","Pour préserver la paix et resserrer les liens entre leurs terres, les anciens sages proposèrent une épreuve bien différente d’une bataille. Les représentants des quatre royaumes s’affronteraient sur un même chemin, guidés par le hasard, la patience et la stratégie."],
+ story2:["Así nacieron los Juegos de Gongonia.","Così nacquero i Giochi di Gongonia.","And so the Games of Gongonia began.","So entstanden die Spiele von Gongonia.","Ainsi naquirent les Jeux de Gongonia."],
+ story3:["Desde entonces, cada reino envía a sus campeones para participar en esta antigua tradición. Las fichas parten de sus respectivos hogares y recorren el gran circuito hasta alcanzar la meta. En el camino pueden adelantarse, encontrarse con sus rivales o verse obligadas a regresar al punto de partida. Ninguna ventaja es eterna, pues el destino puede cambiar con cada lanzamiento del dado.","Da allora ogni regno invia i propri campioni a prendere parte a questa antica tradizione. Le pedine lasciano le loro case e percorrono il grande circuito fino al traguardo. Lungo la via possono passare in testa, incontrare i rivali o essere costrette a tornare al punto di partenza. Nessun vantaggio è eterno, poiché il destino può mutare a ogni tiro di dado.","Ever since, each realm has sent its champions to take part in this ancient tradition. The pieces leave their homes and travel the great circuit to the finish. Along the way they may take the lead, meet their rivals or be forced back to the start. No lead lasts forever, for fate may turn with every roll of the die.","Seither entsendet jedes Reich seine besten Spieler, um diese alte Tradition fortzuführen. Die Figuren verlassen ihre Heimat und folgen dem großen Rundweg bis zum Ziel. Unterwegs können sie in Führung gehen, auf ihre Gegner treffen oder an den Anfang zurückgeschickt werden. Kein Vorsprung währt ewig, denn mit jedem Wurf kann sich das Schicksal wenden.","Depuis lors, chaque royaume envoie ses champions perpétuer cette ancienne tradition. Les pions quittent leur demeure et suivent le grand circuit jusqu’à l’arrivée. En chemin, ils peuvent prendre la tête, croiser leurs rivaux ou se voir contraints de revenir au départ. Nul avantage n’est éternel, car chaque lancer de dé peut changer le cours du destin."],
+ story4:["Los Juegos no se celebran para conquistar territorios ni humillar a los vencidos. Su verdadero propósito es recordar que la fortuna favorece hoy a unos y mañana a otros, que la astucia debe acompañarse de paciencia y que, a pesar de sus diferencias, los cuatro reinos comparten un mismo destino.","I Giochi non si tengono per conquistare terre né per umiliare i vinti. Il loro vero scopo è ricordare che la fortuna favorisce oggi gli uni e domani gli altri, che l’astuzia deve accompagnarsi alla pazienza e che, nonostante le loro differenze, i quattro regni condividono lo stesso destino.","The Games are held neither to conquer lands nor to humble the defeated. Their true purpose is to remind us that fortune favours one side today and another tomorrow, that cunning must go hand in hand with patience and that, for all their differences, the four realms share a common destiny.","Bei den Spielen geht es weder darum, Land zu erobern, noch darum, die Besiegten zu demütigen. Sie sollen daran erinnern, dass das Glück heute den einen und morgen den anderen hold ist, dass Klugheit auch Geduld verlangt und dass die vier Reiche bei allen Unterschieden ein Schicksal teilen.","Les Jeux ne sont célébrés ni pour conquérir des terres ni pour humilier les vaincus. Ils rappellent que la fortune sourit aujourd’hui aux uns et demain aux autres, que la ruse doit s’accompagner de patience et que, malgré leurs différences, les quatre royaumes partagent un même destin."],
+ story5:["Al final, solo un reino alcanza la victoria. Pero, mientras Gongonia, Kelta, Brunia y Routa regresen dispuestos a competir de nuevo, la tradición habrá cumplido su propósito.","Alla fine un solo regno conquista la vittoria. Ma finché Gongonia, Kelta, Brunia e Routa torneranno pronti a sfidarsi di nuovo, la tradizione avrà raggiunto il suo scopo.","In the end, only one realm can win. But as long as Gongonia, Kelta, Brunia and Routa return ready to compete again, the tradition will have served its purpose.","Am Ende erringt nur ein Reich den Sieg. Doch solange Gongonia, Kelta, Brunia und Routa wiederkehren, um sich erneut zu messen, hat die Tradition ihren Zweck erfüllt.","À la fin, un seul royaume remporte la victoire. Mais tant que Gongonia, Kelta, Brunia et Routa reviendront prêts à se mesurer de nouveau, la tradition aura rempli sa mission."],
+ story6:["Porque en Gongonia, la verdadera concordia no consiste en que todos recorran el camino al mismo ritmo, sino en que todos tengan la oportunidad de llegar a la meta.","Perché a Gongonia la vera concordia non sta nel percorrere tutti la strada allo stesso passo, ma nel dare a ciascuno la possibilità di giungere al traguardo.","For in Gongonia, true concord lies not in everyone travelling at the same pace, but in everyone having a chance to reach the finish.","Denn in Gongonia bedeutet wahre Eintracht nicht, dass alle im gleichen Schritt gehen, sondern dass jeder die Chance hat, ans Ziel zu gelangen.","Car à Gongonia, la véritable concorde ne tient pas à ce que tous avancent au même rythme, mais à ce que chacun ait la chance de parvenir au but."],
+ story7:["¡Que comiencen los Juegos de Gongonia!","Che i Giochi di Gongonia abbiano inizio!","Let the Games of Gongonia begin!","Mögen die Spiele von Gongonia beginnen!","Que les Jeux de Gongonia commencent !"]
+};
+let locale=0;
+try{locale=Math.max(0,LANGS.indexOf(localStorage.getItem(LANGUAGE_KEY)))}catch{}
+function tr(key,...args){
+ const row=COPY[key];
+ return (row[locale]||row[0]).replace(/\{(\d+)\}/g,(_,n)=>String(args[n]));
+}
+function realm(team){return tr(team+'Realm')}
+function caps(key){return tr(key).toUpperCase()}
+function localize(){
+ const lang=LANGS[locale],name=NATIVE[locale],q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+ const label=(el,text)=>el.setAttribute('aria-label',text);
+ const put=(selector,value)=>all(selector).forEach(el=>{el.textContent=value});
+ document.documentElement.lang=lang;
+ document.title='LUDO · '+tr('games')+' · v0.12.1';
+ document.documentElement.style.setProperty('--games-heading',JSON.stringify(caps('games')));
+ for(const team of ORDER)T[team].name=tr(team);
+ const overlay=$('homeImageLanguageLabel');
+ overlay.textContent=name;
+ overlay.hidden=locale===0;
+ label($('homeExactLanguageHeader'),tr('lang')+' · '+name);
+ all('.home-language-option').forEach(option=>{
+  const i=LANGS.indexOf(option.dataset.language);
+  option.lang=LANGS[i];option.dataset.label=NATIVE[i];
+  option.querySelector('span').textContent=NATIVE[i];
+  option.setAttribute('aria-checked',String(i===locale));
+ });
+ const aria={
+  homeScreen:'home',homeImageShell:'home',homeExactGngPlus:'balance',homeLanguageMenu:'lang',
+  homeLandscapeControls:'controls',homeExactPlay:'play',homeExactPurchases:'store',homeExactStats:'stats',
+  homeExactSettings:'settings',homeVolumeHitArea:'sound',homeExactStory:'history',homeModalClose:'close',
+  homeStatsClose:'close',setupBack:'main',start:'start',drawScreen:'draw',drawDie:'drawDie',board:'board',die:'tap'
+ };
+ for(const [id,key] of Object.entries(aria))label($(id),tr(key));
+ $('homeExactArt').alt='LUDO · '+tr('path');
+ label(q('.home-landscape-ad'),tr('ad'));label(q('.home-landscape-music'),tr('sound'));
+ label($('storyScreen'),tr('games')+' · '+tr('path'));
+ $('storyArtwork').alt=tr('art');
+ const council=tr('council1')+' '+tr('council2');
+ label($('setup'),council);
+ q('.setup-background').alt=council+' · Gongonia, Kelta, Brunia, Routa';
+ label(q('.setup-audio'),tr('sound'));
+ all('#drawDie svg,#die svg').forEach(el=>label(el,tr('dieAlt')));
+ const content={
+  '#homeModalOk':'back','#homeStatsTitle':'statsTitle','.home-stats-subtitle':'statsSub',
+  '#homeStatGames + span':'played','#homeStatTime + span':'time','#homeStatPlayers + span':'average',
+  '#homeStatRealm + span':'best','.home-stats-footnote':'local','#homeStatRealm':'none',
+  '#storyBackBottom,#resultMenu':'main','.story-cover-title h1':'path','#start':'start',
+  '#drawRoundTitle':'drawIntro','#drawInstruction':'drawHint','.roster .label':'players',
+  '#back':'menu','#restart':'restart','#game .note':'musicNote','#newGame':'new','#roll':'roll','#status':'tap'
+ };
+ for(const [s,key] of Object.entries(content))put(s,tr(key));
+ put('.story-cover-title > span,.draw-topline > span,.victory-kicker',caps('games'));
+ $('storyBackTop').lastChild.nodeValue=' '+tr('main');
+ all('.story-article > *').forEach((el,i)=>{el.textContent=tr('story'+i)});
+ put('#musicLabel',tr('intro')+' · The Kelta Mountains');
+ all('.setup-native-player').forEach((panel,i)=>{
+  const team=panel.dataset.team,kingdom=REALM_NAMES[team],field=panel.querySelector('.player-name');
+  field.placeholder=tr('name',i+1);label(field,tr('name',i+1)+' · '+kingdom);
+  label(panel.querySelector('.realm-check'),tr('select',kingdom));
+  label(q('label[for="realm-'+team+'"]'),tr('select',kingdom));
+  label(panel.querySelector('select'),tr('mode',kingdom));
+  label(panel.querySelector('.setup-mode-group'),tr('mode',kingdom));
+  panel.querySelectorAll('option').forEach(opt=>{opt.textContent=tr(opt.value)});
+  panel.querySelectorAll('.setup-mode-hit').forEach(el=>{el.querySelector('.mode-text').textContent=tr(el.querySelector('input').value)});
+  put('.setup-player-panel[data-team="'+team+'"] .setup-panel-title',caps('player')+' '+(i+1));
+ });
+ put('#drawBack','← '+tr('back'));put('#drawScreen h2',caps('draw'));
+ put('#drawRoll',caps('roll'));put('#drawContinue',caps('begin'));
+ put('.dice-turn-wrap .label',caps('current'));put('#results h2','🏆 '+tr('chronicle'));put('.victory-title',caps('victory'));
+ all('[data-caption]').forEach(el=>{el.textContent=el.hasAttribute('data-upper')?caps(el.dataset.caption):tr(el.dataset.caption)});
+ if(musicError)musicError=tr('musicError');
+ updateMusicButtons();updateEffectsButtons();count();
+}
+function closeLanguages(){
+ $('homeLanguageMenu').hidden=true;
+ $('homeExactLanguageHeader').setAttribute('aria-expanded','false');
+}
+function chooseLanguage(code){
+ const next=LANGS.indexOf(code);
+ if(next<0)return;
+ locale=next;
+ try{localStorage.setItem(LANGUAGE_KEY,code)}catch{}
+ localize();closeLanguages();
+}
+
 const T={
  red:{name:'Rojo',color:'#c44b50',icon:'🦁',start:0,home:[[0,0],[0,1],[1,0],[1,1]]},
  green:{name:'Verde',color:'#32815c',icon:'🦌',start:13,home:[[0,9],[0,10],[1,9],[1,10]]},
@@ -2328,15 +2640,15 @@ function applyMusicVolume(){
   bar.classList.toggle('is-active',musicEnabled&&musicVolume>=volumeLevels[index]);
  });
  const state=musicEnabled?Math.round(musicVolume*100):0;
- $('homeVolumeHitArea').setAttribute('aria-label',musicError||'Música al '+state+' por ciento. Toca para cambiar el volumen.');
+ $('homeVolumeHitArea').setAttribute('aria-label',musicError||tr('level',state));
 }
 function updateMusicButtons(){
- const label=musicError?'⚠️ Reintentar música':musicEnabled?'🔊 Silenciar música':'🔇 Activar música';
- $('musicToggle').textContent=musicError?'Reintentar música':musicEnabled?'Música activa':'Música inactiva';
+ const label=musicError?'⚠️ '+tr('retry'):musicEnabled?'🔊 '+tr('mute'):'🔇 '+tr('unmute');
+ $('musicToggle').textContent=tr(musicError?'retry':musicEnabled?'musicOn':'musicOff');
  $('musicToggle').setAttribute('aria-pressed',String(musicEnabled));
  $('gameMusicToggle').textContent=label;
- $('musicToggle').title=musicError||'Música de inicio';
- $('gameMusicToggle').title=musicError||'Música de la partida';
+ $('musicToggle').title=musicError||tr('intro');
+ $('gameMusicToggle').title=musicError||tr('matchMusic');
  $('musicStatus').textContent=musicError;
  applyMusicVolume();
 }
@@ -2382,7 +2694,7 @@ async function playMusicFor(screen){
   finishMix();
   if(e.name==='NotAllowedError'||e.name==='AbortError')return false;
   musicEnabled=false;
-  musicError='No se pudo iniciar el audio. Toca para reintentar.';
+  musicError=tr('musicError');
   updateMusicButtons();
   return false;
  }
@@ -2399,7 +2711,12 @@ function enableMusic(){
 $('musicToggle').addEventListener('click',enableMusic);
 $('gameMusicToggle').addEventListener('click',enableMusic);
 
-function updateEffectsButtons(){const label=effectsEnabled?'🔊 Efectos activados':'🔇 Efectos desactivados';$('effectsToggle').textContent=effectsEnabled?'Efectos activos':'Efectos inactivos';$('effectsToggle').setAttribute('aria-pressed',String(effectsEnabled));$('gameEffectsToggle').textContent=label;}
+function updateEffectsButtons(){
+ const status=tr(effectsEnabled?'fxOn':'fxOff');
+ $('effectsToggle').textContent=status;
+ $('effectsToggle').setAttribute('aria-pressed',String(effectsEnabled));
+ $('gameEffectsToggle').textContent=(effectsEnabled?'🔊 ':'🔇 ')+status;
+}
 function enableEffects(){effectsEnabled=!effectsEnabled;if(!effectsEnabled)stopVictoryAudio();updateEffectsButtons();}
 $('effectsToggle').addEventListener('click',enableEffects);
 $('gameEffectsToggle').addEventListener('click',enableEffects);
@@ -2407,29 +2724,35 @@ updateMusicButtons();updateEffectsButtons();
 
 
 // La pantalla utiliza siempre la ilustración aprobada; no hay cambio de diseño al cargar.
-$('homeExactGngPlus').addEventListener('click',()=>showHomeInfo('Saldo GNG','En v0.10.1 el saldo se muestra como una imagen fija de 0 GNG. No está conectado a una cartera ni permite realizar operaciones.'));
+$('homeExactGngPlus').addEventListener('click',()=>showHomeInfo(tr('balance'),tr('balanceInfo')));
 $('homeExactLanguageHeader').addEventListener('click',()=>{
  const menu=$('homeLanguageMenu');
  const opening=menu.hidden;
  menu.hidden=!opening;
  $('homeExactLanguageHeader').setAttribute('aria-expanded',String(opening));
 });
-document.querySelectorAll('.home-language-option').forEach(button=>button.addEventListener('click',()=>{
- const label=button.dataset.label;
- const lang=button.dataset.language;
- const overlay=$('homeImageLanguageLabel');
- overlay.textContent=label;
- overlay.hidden=(lang==='es');
- if(lang==='es')overlay.style.display='none';else overlay.style.display='flex';
- overlay.setAttribute('aria-label','Idioma seleccionado: '+label+' (sin traducción en esta versión)');
- $('homeLanguageMenu').hidden=true;
- $('homeExactLanguageHeader').setAttribute('aria-expanded','false');
-}));
+document.querySelectorAll('.home-language-option').forEach(button=>button.addEventListener('click',()=>chooseLanguage(button.dataset.language)));
+document.addEventListener('click',e=>{
+ if(!$('homeLanguageMenu').hidden&&!e.target.closest('#homeLanguageMenu,#homeExactLanguageHeader'))closeLanguages();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('homeLanguageMenu').hidden){closeLanguages();$('homeExactLanguageHeader').focus()}
+});
+
+
+
+
+
+
+
+
+
+
 $('homeExactPlay').addEventListener('click',()=>{$('homeScreen').classList.add('hidden');$('setup').classList.remove('hidden');playMusicFor('setup');});
 $('setupBack').addEventListener('click',()=>{$('setup').classList.add('hidden');$('homeScreen').classList.remove('hidden');playMusicFor('setup');window.scrollTo(0,0);});
-$('homeExactPurchases').addEventListener('click',()=>showHomeInfo('Compras','El acceso queda preparado visualmente. La tienda se implementará en una versión posterior.'));
+$('homeExactPurchases').addEventListener('click',()=>showHomeInfo(tr('store'),tr('storeInfo')));
 $('homeExactStats').addEventListener('click',openHomeStats);
-$('homeExactSettings').addEventListener('click',()=>showHomeInfo('Ajustes','El selector de idioma permite elegir entre cinco opciones, pero v0.10.1 todavía no traduce los textos. Los demás ajustes se incorporarán por etapas.'));
+$('homeExactSettings').addEventListener('click',()=>showHomeInfo(tr('settings'),tr('settingsInfo')));
 
 /* Autoinicio en el WebView local. En navegadores que lo limiten,
    el primer gesto reintenta sin modificar la preferencia de sonido. */
@@ -2492,13 +2815,13 @@ function openHomeStats(){
  const stats=readLocalStats();
  $('homeStatGames').textContent=String(stats.gamesPlayed);
  $('homeStatTime').textContent=formatTotalPlayTime(stats.totalSeconds);
- $('homeStatPlayers').textContent=stats.gamesPlayed>0?(stats.totalPlayers/stats.gamesPlayed).toFixed(1).replace('.',','):'—';
+ $('homeStatPlayers').textContent=stats.gamesPlayed>0?(stats.totalPlayers/stats.gamesPlayed).toFixed(1).replace('.',LANGS[locale]==='en'?'.':','):'—';
  const maxWins=Math.max(...ORDER.map(team=>stats.wins[team]));
  if(stats.gamesPlayed===0||maxWins===0){
-  $('homeStatRealm').textContent='Sin datos';
+  $('homeStatRealm').textContent=tr('none');
  }else{
   const leaders=ORDER.filter(team=>stats.wins[team]===maxWins);
-  $('homeStatRealm').textContent=leaders.length===1?T[leaders[0]].icon+' '+T[leaders[0]].name:'Empate: '+leaders.map(team=>T[team].name).join(' / ');
+  $('homeStatRealm').textContent=leaders.length===1?T[leaders[0]].icon+' '+T[leaders[0]].name:tr('tied')+' · '+leaders.map(team=>T[team].name).join(' / ');
  }
  $('homeStatsModal').classList.remove('hidden');
  $('homeStatsClose').focus();
@@ -2863,7 +3186,7 @@ function showNextVictoryCelebration(){
  const winner=victoryQueue.shift();
  const overlay=$('victoryOverlay');
  if(!overlay)return;
- const kingdom=REALM_NAMES[winner.team]||'Reino';
+ const kingdom=REALM_NAMES[winner.team]||tr('realm');
  const team=T[winner.team]||{};
  victoryActive=true;
  overlay.style.setProperty('--winner-color',team.color||'#d8b76d');
@@ -2883,7 +3206,7 @@ function showNextVictoryCelebration(){
    const lastPlayer=players.find(pl=>!pl.finished);
    if(lastPlayer&&!finishOrder.includes(lastPlayer.team))finishOrder.push(lastPlayer.team);
    over=true;
-   msg('Partida terminada. ¡Gracias por jugar Ludo de Gongonia!');
+   msg(tr('done'));
    render();
    showFinalStats(finishOrder[0]||winner.team);
    return;
@@ -2893,7 +3216,7 @@ function showNextVictoryCelebration(){
 }
 function enqueueVictoryCelebration(player,finishAfter=false){
  if(!player||!player.team)return;
- victoryQueue.push({team:player.team,playerName:player.playerName||'Jugador',finishAfter});
+ victoryQueue.push({team:player.team,playerName:player.playerName||tr('player'),finishAfter});
  showNextVictoryCelebration();
 }
 function resetVictoryCelebration(){
@@ -2908,7 +3231,10 @@ function resetVictoryCelebration(){
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function chosen(){return [...document.querySelectorAll('.choice input[type="checkbox"]:checked')].map(x=>x.value)}
 function getPlayerMode(team){const select=document.querySelector('.player-mode[data-team="'+team+'"]');return select?select.value:'human'}
-function getPlayerName(team){const input=document.querySelector('.player-name[data-team="'+team+'"]');const mode=getPlayerMode(team);return input&&input.value.trim()?input.value.trim():(mode==='strategic'?'Bot estratégico '+T[team].name:mode==='bot'?'Bot '+T[team].name:'Jugador '+T[team].name)}
+function getPlayerName(team){
+ const input=document.querySelector('.player-name[data-team="'+team+'"]'),mode=getPlayerMode(team);
+ return input&&input.value.trim()?input.value.trim():tr(mode==='strategic'?'defaultPro':mode==='bot'?'defaultBot':'defaultHuman',T[team].name);
+}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function msg(s){$('status').textContent=s}
 function setMode(team,mode){
@@ -2926,7 +3252,7 @@ function setMode(team,mode){
 }
 function count(){
  const n=chosen().length;
- $('count').textContent=n+' reinos participantes · mínimo 2';
+ $('count').textContent=tr('count',n);
  $('start').disabled=n<2;
  document.querySelectorAll('.realm-hit').forEach(label=>{
   const input=document.getElementById(label.htmlFor);
@@ -2950,7 +3276,7 @@ function count(){
   group.classList.toggle('inactive',!(input&&input.checked));
  });
 }
-function botModeLabel(pl){return pl.botMode==='strategic'?'Bot estratégico':'Bot básico'}
+function botModeLabel(pl){return tr(pl.botMode==='strategic'?'botLabel':'bot')}
 function chooseStrategicBotMove(pl,options){
  const ranked=options.map(p=>{
   let score=Math.random()*0.4;
@@ -3029,9 +3355,10 @@ document.querySelectorAll('.setup-mode-group').forEach(group=>{
   if(radio.checked){setMode(team,radio.value);count();}
  }));
 });
-count();
+
 
 const REALM_NAMES={red:'Gongonia',blue:'Kelta',green:'Brunia',yellow:'Routa'};
+localize();
 /* Un solo generador para ambos dados: caras vecinas válidas y puntos proyectados con la geometría del cubo. */
 function renderProjectedDie(value,groupId,rubyId){
  const group=$(groupId);
@@ -3076,7 +3403,7 @@ function updateDieFace(value){
 }
 function updateDrawDieFace(value){
  renderProjectedDie(value,'draw-die-pip-group','draw-die-ruby');
- $('drawDie').setAttribute('aria-label','Dado: '+value);
+ $('drawDie').setAttribute('aria-label',tr('dieValue',value));
 }
 let drawBotTimer=null;
 function cancelDrawBot(){clearTimeout(drawBotTimer);drawBotTimer=null;}
@@ -3101,36 +3428,36 @@ function renderDraw(){
  const state=drawState;
  const tiedNames=state.roundTeams.map(team=>REALM_NAMES[team]).join(', ');
  $('drawRoundTitle').textContent=state.round===1
-  ?'Todos los reinos participantes lanzan un dado. El resultado más alto comienza.'
-  :'Hay empate en el valor más alto. Repiten únicamente: '+tiedNames+'.';
+  ?tr('drawIntro'):tr('tiebreak',tiedNames);
+
  const historyRounds=[...new Set(state.history.map(item=>item.round))];
  $('drawResults').innerHTML=historyRounds.map(round=>{
   const entries=state.history.filter(item=>item.round===round);
   const top=Math.max(...entries.map(item=>item.value));
-  return '<div class="draw-result-round"><strong>'+(round===1?'Primera ronda':'Desempate '+(round-1))+'</strong>'+
+  return '<div class="draw-result-round"><strong>'+(round===1?tr('round'):tr('tieRound',round-1))+'</strong>'+
    entries.map(item=>'<div class="draw-result-row"><span>'+T[item.team].icon+' '+escapeHTML(item.name)+' · '+REALM_NAMES[item.team]+'</span><span class="draw-result-score '+(item.value===top?'high':'')+'">'+item.value+'</span></div>').join('')+
    '</div>';
  }).join('');
  if(state.winner){
   const winner=state.participants.find(p=>p.team===state.winner);
-  $('drawCurrent').innerHTML='<strong>🏆 '+REALM_NAMES[state.winner]+'</strong><span>'+escapeHTML(winner.name)+' obtiene el primer turno.</span>';
-  $('drawInstruction').textContent='¡Sorteo terminado! El orden normal continuará después del primer turno.';
+  $('drawCurrent').innerHTML='<strong>🏆 '+REALM_NAMES[state.winner]+'</strong><span>'+escapeHTML(tr('first',winner.name))+'</span>';
+  $('drawInstruction').textContent=tr('drawDone');
   $('drawRoll').classList.add('hidden');
   $('drawContinue').classList.remove('hidden');
   $('drawContinue').disabled=false;
-  $('drawContinue').textContent='COMENZAR PARTIDA';
+  $('drawContinue').textContent=caps('begin');
   return;
  }
  const team=state.roundTeams[state.index];
  const player=state.participants.find(p=>p.team===team);
- $('drawCurrent').innerHTML='<strong>'+T[team].icon+' '+REALM_NAMES[team]+'</strong><span>Turno de lanzamiento: '+escapeHTML(player.name)+' · '+(player.mode==='human'?'Persona':player.mode==='bot'?'Bot básico':'Bot avanzado')+'</span>';
- $('drawInstruction').textContent=state.notice||'Pulsa «Lanzar dado» para obtener el resultado de este reino.';
+ $('drawCurrent').innerHTML='<strong>'+T[team].icon+' '+REALM_NAMES[team]+'</strong><span>'+escapeHTML(tr('toRoll',player.name))+' · '+tr(player.mode)+'</span>';
+ $('drawInstruction').textContent=state.notice||tr('drawHint');
  $('drawRoll').classList.remove('hidden');
  const automatic=player.mode!=='human';
  $('drawRoll').disabled=state.busy||automatic;
- $('drawRoll').textContent=automatic?'TURNO DEL BOT':'LANZAR DADO';
+ $('drawRoll').textContent=caps(automatic?'botTurn':'roll');
  if(automatic&&!state.busy){
-  $('drawInstruction').textContent=(state.notice?state.notice+' ':'')+player.name+' lanzará automáticamente.';
+  $('drawInstruction').textContent=(state.notice?state.notice+' ':'')+tr('auto',player.name);
   drawBotTimer=setTimeout(()=>{
    if(drawState===state&&state.roundTeams[state.index]===team&&!$('drawScreen').classList.contains('hidden'))rollDrawDie();
   },650);
@@ -3143,7 +3470,7 @@ async function rollDrawDie(){
  const team=state.roundTeams[state.index];
  if(!team)return;
  state.busy=true;$('drawRoll').disabled=true;
- $('drawInstruction').textContent='El dado está girando...';
+ $('drawInstruction').textContent=tr('rolling');
  $('drawDie').classList.add('rolling');
  playDiceSound();
  const timer=setInterval(()=>{
@@ -3168,13 +3495,13 @@ async function rollDrawDie(){
   const leaders=state.roundTeams.filter(candidate=>state.results[candidate]===highest);
   if(leaders.length===1){
    state.winner=leaders[0];
-   state.notice='El resultado más alto fue '+highest+'.';
+   state.notice=tr('highest',highest);
   }else{
    state.round++;
    state.roundTeams=leaders;
    state.index=0;
    state.results={};
-   state.notice='Empate con '+highest+'. Solo los reinos empatados vuelven a lanzar.';
+   state.notice=tr('tie',highest);
   }
  }
  state.busy=false;
@@ -3192,8 +3519,8 @@ $('drawBack').addEventListener('click',()=>{
  window.scrollTo(0,0);
 });
 
-function start(firstTeam=null){stopTurns();cancelDrawBot();resetVictoryCelebration();let teams=ORDER.filter(x=>chosen().includes(x));if(teams.length<2)return;players=teams.map(team=>({team,playerName:getPlayerName(team),botMode:getPlayerMode(team),isBot:getPlayerMode(team)!=='human',finished:false,pieces:[0,1,2,3].map(slot=>({id:++idseq,slot,progress:-1}))}));current=firstTeam?players.findIndex(p=>p.team===firstTeam):0;if(current<0)current=0;lastStartingTeam=players[current]?players[current].team:null;drawState=null;$('drawScreen').classList.add('hidden');roll=null;waiting=false;over=false;animating=false;animatingPieceId=null;gameStartedAt=Date.now();matchStatsRecorded=false;gameStats={};finishOrder=[];teams.forEach(team=>gameStats[team]={rolls:0,moves:0,captures:{red:0,green:0,yellow:0,blue:0}});$('results').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.remove('hidden');playMusicFor('game');msg('Turno de '+players[current].playerName+' — Reino '+T[players[current].team].name+'. Lanza el dado; necesitas un 1 o un 6 para sacar una ficha.');render();playTurnSound();scheduleBotTurn()}
-$('start').addEventListener('click',beginDraw);$('back').addEventListener('click',()=>{stopTurns();$('game').classList.add('hidden');$('setup').classList.remove('hidden');playMusicFor('setup')});$('restart').addEventListener('click',()=>{if(confirm('¿Reiniciar partida?'))start(lastStartingTeam)});$('newGame').addEventListener('click',()=>{$('results').classList.add('hidden');$('setup').classList.remove('hidden');beginDraw()});$('resultMenu').addEventListener('click',()=>{$('results').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.add('hidden');$('homeScreen').classList.remove('hidden');playMusicFor('setup')});
+function start(firstTeam=null){stopTurns();cancelDrawBot();resetVictoryCelebration();let teams=ORDER.filter(x=>chosen().includes(x));if(teams.length<2)return;players=teams.map(team=>({team,playerName:getPlayerName(team),botMode:getPlayerMode(team),isBot:getPlayerMode(team)!=='human',finished:false,pieces:[0,1,2,3].map(slot=>({id:++idseq,slot,progress:-1}))}));current=firstTeam?players.findIndex(p=>p.team===firstTeam):0;if(current<0)current=0;lastStartingTeam=players[current]?players[current].team:null;drawState=null;$('drawScreen').classList.add('hidden');roll=null;waiting=false;over=false;animating=false;animatingPieceId=null;gameStartedAt=Date.now();matchStatsRecorded=false;gameStats={};finishOrder=[];teams.forEach(team=>gameStats[team]={rolls:0,moves:0,captures:{red:0,green:0,yellow:0,blue:0}});$('results').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.remove('hidden');playMusicFor('game');msg(tr('firstMove',players[current].playerName,realm(players[current].team)));render();playTurnSound();scheduleBotTurn()}
+$('start').addEventListener('click',beginDraw);$('back').addEventListener('click',()=>{stopTurns();$('game').classList.add('hidden');$('setup').classList.remove('hidden');playMusicFor('setup')});$('restart').addEventListener('click',()=>{if(confirm(tr('confirm')))start(lastStartingTeam)});$('newGame').addEventListener('click',()=>{$('results').classList.add('hidden');$('setup').classList.remove('hidden');beginDraw()});$('resultMenu').addEventListener('click',()=>{$('results').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.add('hidden');$('homeScreen').classList.remove('hidden');playMusicFor('setup')});
 function position(team,p){
  if(p.progress<0)return HOME_POINTS[team][p.slot];
  /* Las 52 casillas comunes terminan justo antes del pasillo final propio. */
@@ -3217,7 +3544,7 @@ function render(){
   boardArt=document.createElement('img');
   boardArt.className='board-art';
   boardArt.src='tablero-gongonia.PNG?v=0.10.6';
-  boardArt.alt='Tablero de Ludo de Gongonia';
+  boardArt.alt=tr('board');
   boardArt.draggable=false;
   board.insertBefore(boardArt,board.firstChild);
  }
@@ -3234,7 +3561,7 @@ function render(){
    if(items.some(item=>item.p.id===animatingPieceId))stack.classList.add('hopping');
    if(items.some(item=>capturedPieceIds.has(item.p.id)))stack.classList.add('captured-return');
    stack.style.left=point[0]+'%';stack.style.top=point[1]+'%';
-   stack.setAttribute('aria-label',n+' ficha(s) en esta casilla');
+   stack.setAttribute('aria-label',tr('pieces',n));
    items.forEach(({pl,p})=>{
      const b=document.createElement('button');
      b.className='piece '+pl.team+(waiting&&pl===players[current]&&legal(p)?' legal':'')+(p.id===stompingPieceId?' stomping':'')+(stompedPieceIds.has(p.id)?' stomped':'');
@@ -3249,20 +3576,20 @@ function render(){
      badge.className='piece-number';
      badge.textContent=p.slot+1;
      b.append(badge);
-     b.setAttribute('aria-label','Reino '+T[pl.team].name+', ficha '+(p.slot+1));
+     b.setAttribute('aria-label',tr('piece',realm(pl.team),p.slot+1));
      b.disabled=pl.isBot||pl!==players[current]||!waiting||!legal(p);
      b.onclick=()=>move(pl,p);
      stack.append(b);
    });
    board.append(stack);
  });
- $('turn').textContent=T[players[current].team].icon+' Reino '+T[players[current].team].name+' de '+players[current].playerName+(players[current].isBot?' · '+botModeLabel(players[current]):'');
+ $('turn').textContent=T[players[current].team].icon+' '+realm(players[current].team)+' · '+players[current].playerName+(players[current].isBot?' · '+botModeLabel(players[current]):'');
  const rollDisabled=waiting||over||animating||players[current].isBot;
  $('roll').disabled=rollDisabled;
- $('roll').textContent=waiting?'Elige ficha':'🎲 Lanzar dado';
+ $('roll').textContent=waiting?tr('choosePiece'):'🎲 '+tr('roll');
  $('die').setAttribute('aria-disabled',String(rollDisabled));
- $('die').setAttribute('aria-label',rollDisabled?'Dado bloqueado mientras eliges una ficha':'Toca el dado para lanzarlo');
- $('players').innerHTML=players.map((p,i)=>'<div class="player '+(i===current&&!over?'current':'')+'"><span class="dot" style="background:'+T[p.team].color+'"></span><b>'+escapeHTML(p.playerName)+(p.isBot&&p.playerName!==botModeLabel(p)+' '+T[p.team].name?'<span class="bot-detail">'+botModeLabel(p)+'</span>':'')+'<span class="realm-detail"> — Reino '+T[p.team].name+'</span></b><span class="right" title="Fichas en meta">'+p.pieces.filter(x=>x.progress===56).length+'/4<span class="goal-label"> en meta</span></span></div>').join('');
+ $('die').setAttribute('aria-label',tr(rollDisabled?'locked':'tap'));
+ $('players').innerHTML=players.map((p,i)=>'<div class="player '+(i===current&&!over?'current':'')+'"><span class="dot" style="background:'+T[p.team].color+'"></span><b>'+escapeHTML(p.playerName)+(p.isBot&&p.playerName!==botModeLabel(p)+' '+T[p.team].name?'<span class="bot-detail">'+botModeLabel(p)+'</span>':'')+'<span class="realm-detail"> — '+realm(p.team)+'</span></b><span class="right" title="'+tr('goalTitle')+'">'+p.pieces.filter(x=>x.progress===56).length+'/4<span class="goal-label"> '+tr('goal').toLowerCase()+'</span></span></div>').join('');
 }
 function showFinalStats(winnerTeam){
  /* Al terminar la partida no se encolan más celebraciones individuales. */
@@ -3270,25 +3597,25 @@ function showFinalStats(winnerTeam){
  const seconds=Math.max(0,Math.floor((Date.now()-gameStartedAt)/1000));
  saveCompletedMatch(winnerTeam,seconds);
  const mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');
- const winner=players.find(pl=>pl.team===winnerTeam);$('resultWinner').textContent='¡Victoria de '+winner.playerName+' — Reino '+T[winnerTeam].name+' '+T[winnerTeam].icon+'!';
- $('resultDuration').textContent='Duración total: '+mm+':'+ss;
- const teamNames={red:'Rojo',green:'Verde',yellow:'Amarillo',blue:'Azul'};
+ const winner=players.find(pl=>pl.team===winnerTeam);$('resultWinner').textContent=tr('won',winner.playerName,realm(winnerTeam),T[winnerTeam].icon);
+ $('resultDuration').textContent=tr('duration')+' · '+mm+':'+ss;
+
  const orderedPlayers=[...finishOrder.map(team=>players.find(pl=>pl.team===team)).filter(Boolean),...players.filter(pl=>!finishOrder.includes(pl.team))];
  const rows=orderedPlayers.map(pl=>{
   const s=gameStats[pl.team];
   const total=Object.values(s.captures).reduce((a,b)=>a+b,0);
   const details=players.filter(other=>other.team!==pl.team).map(other=>{
    const n=s.captures[other.team];
-   return '<span class="stat-chip">'+T[other.team].icon+' A '+escapeHTML(other.playerName)+' (Reino '+teamNames[other.team]+'): <b>'+n+'</b></span>';
+   return '<span class="stat-chip">'+T[other.team].icon+' '+escapeHTML(other.playerName)+' ('+realm(other.team)+'): <b>'+n+'</b></span>';
   }).join('');
   const arrivalIndex=finishOrder.indexOf(pl.team);
-  const arrivalLabel=arrivalIndex===0?'1.º lugar':arrivalIndex===1?'2.º lugar':arrivalIndex===2?'3.º lugar':arrivalIndex===3?'4.º lugar':'No completó';
-  return '<tr><td><b>'+T[pl.team].icon+' '+escapeHTML(pl.playerName)+' — Reino '+teamNames[pl.team]+'</b>'+(pl.team===winnerTeam?' <span style="color:#f4d99b">🏆 Ganador</span>':'')+'</td><td>'+arrivalLabel+'</td><td>'+s.rolls+'</td><td>'+s.moves+'</td><td><b>'+total+'</b><div class="stat-captures">'+details+'</div></td></tr>';
+  const arrivalLabel=tr(arrivalIndex<0?'unfinished':'place'+(arrivalIndex+1));
+  return '<tr><td><b>'+T[pl.team].icon+' '+escapeHTML(pl.playerName)+' — '+realm(pl.team)+'</b>'+(pl.team===winnerTeam?' <span style="color:#f4d99b">🏆 '+tr('winner')+'</span>':'')+'</td><td>'+arrivalLabel+'</td><td>'+s.rolls+'</td><td>'+s.moves+'</td><td><b>'+total+'</b><div class="stat-captures">'+details+'</div></td></tr>';
  }).join('');
- $('resultStats').innerHTML='<table class="stats-table"><thead><tr><th>Jugador</th><th>Llegada</th><th>Tiradas</th><th>Movimientos</th><th>Capturas realizadas y reino capturado</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">El puesto depende del orden real en que cada reino completó sus cuatro fichas. “No completó” significa que la partida terminó antes de que ese reino llegara a la meta. Las capturas se muestran por reino rival.</p>';
+ $('resultStats').innerHTML='<table class="stats-table"><thead><tr>'+['player','rank','rolls','moves','rivals'].map(key=>'<th>'+tr(key)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table><p class="note">'+tr('notes')+'</p>';
  $('game').classList.add('hidden');$('results').classList.remove('hidden');
 }
-function next(){let old=current;do{current=(current+1)%players.length}while(players[current].finished&&current!==old);roll=null;waiting=false;render();msg('Turno de '+players[current].playerName+(players[current].isBot?' · '+botModeLabel(players[current]):'')+' — Reino '+T[players[current].team].name+'. Lanza el dado.');if(current!==old)playTurnSound();scheduleBotTurn()}
+function next(){let old=current;do{current=(current+1)%players.length}while(players[current].finished&&current!==old);roll=null;waiting=false;render();msg(tr('turn',players[current].playerName+(players[current].isBot?' · '+botModeLabel(players[current]):''),realm(players[current].team)));if(current!==old)playTurnSound();scheduleBotTurn()}
 $('roll').onclick=()=>rollTurn(false);
 async function rollTurn(automatic){
  if(waiting||over||animating||$('game').classList.contains('hidden')||players[current].isBot!==automatic)return;
@@ -3308,16 +3635,16 @@ async function rollTurn(automatic){
  if(session!==matchId)return;
  roll=finalRoll;
  $('die').classList.remove('rolling');
- $('die-result').textContent=roll;updateDieFace(roll); $('die').setAttribute('aria-label','Resultado del dado: '+roll);
+ $('die-result').textContent=roll;updateDieFace(roll); $('die').setAttribute('aria-label',tr('dieValue',roll));
  animating=false;
  if(!players[current].pieces.some(legal)){
   let extra=roll===1||roll===6;
   waiting=false;render();
-  if(extra){msg('Salió '+roll+'. No puedes mover; tienes otra tirada.');scheduleBotTurn(650);}
-  else{msg(players[current].playerName+' no tiene movimiento posible. Termina su turno.');animating=true;botTimer=setTimeout(()=>{if(session===matchId){animating=false;next();}},600)}
+  if(extra){msg(tr('noMoveExtra',roll));scheduleBotTurn(650);}
+  else{msg(tr('pass',players[current].playerName));animating=true;botTimer=setTimeout(()=>{if(session===matchId){animating=false;next();}},600)}
   return;
  }
- waiting=true;render();msg('Salió '+roll+'. Toca una ficha resaltada para moverla.');scheduleBotTurn(750);
+ waiting=true;render();msg(tr('move',roll));scheduleBotTurn(750);
 };
 $('die').addEventListener('click',()=>{
  if(!$('roll').disabled)$('roll').click();
@@ -3383,19 +3710,22 @@ async function move(pl,p){
    pl.finished=true;
    if(!finishOrder.includes(pl.team))finishOrder.push(pl.team);
    const finishAfter=players.filter(x=>!x.finished).length<=1;
-   next();msg('¡'+pl.playerName+' — Reino '+T[pl.team].name+' completó sus fichas! Puesto de llegada: '+finishOrder.length+'.');render();enqueueVictoryCelebration(pl,finishAfter);return;
+   next();msg(tr('arrived',pl.playerName,realm(pl.team),finishOrder.length));render();enqueueVictoryCelebration(pl,finishAfter);return;
  }
  /* Sacar 1/6, capturar o llegar a la meta concede una tirada adicional.
     Si ocurren varias cosas en el mismo movimiento, la tirada extra no se acumula. */
  if(n===1||n===6||capturedCount>0||reachedGoal){
    roll=null;render();
    const notices=[];
-   if(capturedCount>0){Object.keys(capturedByTeam).forEach(team=>{const target=players.find(other=>other.team===team);const nCaptured=capturedByTeam[team];notices.push('¡'+pl.playerName+' (Reino '+T[pl.team].name+') capturó '+nCaptured+' '+(nCaptured===1?'ficha':'fichas')+' de '+target.playerName+' (Reino '+T[team].name+'); regresan a su base.');});}
+   if(capturedCount>0){Object.keys(capturedByTeam).forEach(team=>{
+     const target=players.find(other=>other.team===team),amount=capturedByTeam[team];
+     notices.push(tr(amount===1?'capture':'captures',pl.playerName,realm(pl.team),target.playerName,realm(team),amount));
+   });}
    const reasons=[];
-   if(n===1||n===6)reasons.push('sacó '+n);
-   if(capturedCount>0)reasons.push('capturó una ficha');
-   if(reachedGoal)reasons.push('llegó con una ficha a la meta');
-   notices.push(pl.playerName+' — Reino '+T[pl.team].name+' obtiene otra tirada porque '+reasons.join(' y ')+'.');
+   if(n===1||n===6)reasons.push(tr('rolled',n));
+   if(capturedCount>0)reasons.push(tr('took'));
+   if(reachedGoal)reasons.push(tr('reached'));
+   notices.push(tr('extra',pl.playerName,realm(pl.team),reasons.join(' + ')));
    msg(notices.join(' '));scheduleBotTurn(650);return;
  }
  next();
